@@ -64,15 +64,15 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);mi
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes flashU{0%{background:#16a34a88}100%{background:#0003}}@keyframes flashD{0%{background:#dc262688}100%{background:#0003}}
 .enter>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
-.opt{animation:flipIn .45s both}.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}.opt:nth-child(4){animation-delay:.24s}
+.enter .opt{animation:flipIn .45s both}.enter .opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}.opt:nth-child(4){animation-delay:.24s}
 .opt.good{animation:beat .8s ease-in-out 3}
 .hero .e{display:inline-block;animation:bob 2.2s ease-in-out infinite}
-.pop{animation:zoomIn .6s both}
+.enter .pop{animation:zoomIn .6s both}
 .title,.win{background:linear-gradient(100deg,var(--gold) 40%,#fff6c9 50%,var(--gold) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
 .cd{animation:beat 1s ease-in-out infinite}
 .vbtn{transition:transform .12s,background .2s}.vbtn.on{animation:beat .5s}
 button{transition:transform .1s}button:active{transform:scale(.95)}
-.pimg{animation:zoomIn .7s both}
+.enter .pimg{animation:zoomIn .7s both}
 .st.u{animation:flashU 1.6s}.st.d{animation:flashD 1.6s}
 .top .ch{transition:transform .3s}.top .ch.bump{animation:beat .5s}
 </style>
@@ -90,7 +90,7 @@ button{transition:transform .1s}button:active{transform:scale(.95)}
 {
 const SB_URL='https://qeymuxjahpwjtappwier.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFleW11eGphaHB3anRhcHB3aWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDU3NzMsImV4cCI6MjExMjUyMTc3M30.YETC1zGDGDSQIWIVYU4G8iB3LOOR9Hmpu20_2XL6kTw';
-const AREAS={general:['Otra cosa / nada en especial','🧠'],mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica o programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊']};
+const AREAS={general:['Otra cosa / nada en especial','🧠'],mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica o programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],maestro:['Maestro / docencia','🍎']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:2});
@@ -148,10 +148,11 @@ V.tr=()=>{const g=st.g;if(g.ph==='show')return waitCard('🧠','Trivia · '+esc(
  if(g.ph==='q')return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+numInput('Tu respuesta'+(g.q.u?' ('+esc(g.q.u)+')':''),'tr','Número')+`<p class="small mut" style="text-align:center">Puedes corregir tu respuesta hasta que se acabe el tiempo.</p>`;
  const k=g.top.findIndex(x=>x.id===pid),mine=g.top[k];return `<div class="card"><p class="q">${esc(g.q.q)}</p><div class="win">${fmt(g.a)}</div><p>${esc(g.f)}</p></div><div class="card hero pop"><div class="e">${k===0?'🥇':k===1?'🥈':k===2?'🥉':k>=0?'🎯':'😶'}</div><h2 class="title">${k>=0?`Quedaste en el lugar ${k+1}`:'No contestaste'}</h2>${mine?`<p>Tu respuesta: ${fmt(mine.v)}${mine.pts?` · <b class="ok">+${mine.pts} fichas</b>`:''}</p>`:''}</div>`};
 function optsView(q,act,lockedK,reveal){const k=key(act);const my=sent[k];return `<div class="opts">${q.o.map((o,i)=>`<button class="opt o${i} ${reveal!=null?(i===reveal?'good':'dim'):my!=null&&my!==i?'dim':''}" data-act="${act}" data-v="${i}" ${my!=null||reveal!=null||lockedK!=null?'disabled':''}><span class="s">${'▲◆●■'[i]}</span>${esc(o)}</button>`).join('')}</div>`}
-V.es=()=>{const g=st.g;if(g.ph==='spin'||!g.q)return waitCard('🎡','¡Mira la ruleta en la tele!','Todos contestan A-B-C-D. Más rápido = más fichas.');
- const spec=(g.spec||[]).includes(pid);
- if(g.ph==='q'){if(spec)return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+waitCard('🚫','Eres especialista','Esta pregunta es de tu área: no contestas. Aconseja en voz alta… o despista.');const s=sent[key('es')];return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+optsView(g.q,'es',null,null)+(s!=null?'<p class="ok" style="text-align:center">✔ Respuesta enviada</p>':'')}
- const s=sent[st.g.id+':q:es'],mine=(g.top||[]).find(x=>x.id===pid);return `<div class="card"><p class="q">${esc(g.q.q)}</p></div>`+optsView(g.q,'es',null,g.ck)+`<div class="card hero pop"><div class="e">${spec?'🚫':mine?'✅':'❌'}</div><h2 class="title">${spec?'Eras especialista':mine?`¡Correcto! +${mine.pts}`:s!=null?'Incorrecto':'No contestaste'}</h2><p>${esc(g.x)}</p></div>`};
+V.es=()=>{const g=st.g;if(g.ph==='spin'||!g.pair)return waitCard('🎡','¡Mira la ruleta en la tele!','Va a elegir un área. Contesta el especialista de cada equipo.');
+ const ar=AREAS[g.area]||['','🎡'],inP=g.pair.includes(pid),i=g.pair.indexOf(pid),rival=g.pair.find(x=>x!==pid),vs=`${esc(pn(g.pair[0]))} vs ${esc(pn(g.pair[1]))}`;
+ if(g.ph==='ready')return inP?waitCard(ar[1],'¡Te toca!',`Duelo de ${esc(ar[0])} contra <b>${esc(pn(rival))}</b>. ${g.match[i]?'Es tu área: demuestra que sabes.':'No es tu área, pero tú puedes.'}`):waitCard('👀','Duelo de especialistas',vs+' · '+esc(ar[0]));
+ if(g.ph==='q'){if(!inP)return `<div class="card"><p class="small mut">${ar[1]} ${esc(ar[0])} · ${vs}</p><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+waitCard('📺','Mira la tele','Solo contestan los dos especialistas.');const s0=sent[key('es')];return `<div class="card"><p class="small mut">${ar[1]} ${esc(ar[0])} · contra ${esc(pn(rival))}</p><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+optsView(g.q,'es',null,null)+(s0!=null?'<p class="ok" style="text-align:center">✔ Respuesta enviada</p>':'')}
+ const r=(g.res||[]).find(x=>x.id===pid);return `<div class="card"><p class="q">${esc(g.q?g.q.q:'')}</p></div>`+(g.q?optsView(g.q,'es',null,g.ck):'')+(inP?`<div class="card hero pop"><div class="e">${r&&r.ok?'✅':'❌'}</div><h2 class="title">${r&&r.ok?`¡Correcto! +${r.pts}`:r&&r.ans==null?'Se acabó el tiempo':'Incorrecto'}</h2>${r&&r.fast?'<p>¡Fuiste el más rápido! +3</p>':''}<p>${esc(g.x)}</p></div>`:`<div class="card"><p>${esc(g.x)}</p></div>`)};
 V.du=()=>{const g=st.g;if(!g.pair)return waitCard('⚔️','Duelo 1 vs 1','El anfitrión está sorteando la pareja. ¿Te tocará?');
  const inP=g.pair.includes(pid),rival=g.pair.find(x=>x!==pid),vs=`${esc(pn(g.pair[0]))} vs ${esc(pn(g.pair[1]))}`;
  if(g.ph==='ready')return inP?waitCard('⚔️','¡Te toca contra '+esc(pn(rival))+'!','Ponte listo: el primero que acierte gana. Si fallas, quedas fuera.'):waitCard('👀','Duelo: '+vs,'Échale porras a tu equipo.');
@@ -178,7 +179,7 @@ function paint(h,pk){const hn=h.replace(CDRE,'<CD>');if(hn===lastHtml){const m=[
  ap.innerHTML=h;lastHtml=hn;
  for(const[id,v] of Object.entries(keep)){const el=$(id);if(!el||el.type==='range')continue;if(el.type==='checkbox')el.checked=v;else if(v!==''||el.tagName==='SELECT')el.value=v}
  if(fid&&$(fid)){const el=$(fid);el.focus({preventScroll:true});try{if(s0!=null)el.setSelectionRange(s0,s1)}catch(e){}}
- if(pk!==lastPk){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk}}
+ if(pk!==lastPk){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk;clearTimeout(window._enT);window._enT=setTimeout(()=>ap.classList.remove('enter'),2200)}}
 function render(){if(!code){paint('<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>','nocode');return}
  const jw=n=>waitCard('🙌','¡Ya estás dentro, '+esc(n)+'!','Espera a que el anfitrión te mande a un equipo.');
  if(!st){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}header();const m=me();

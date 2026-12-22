@@ -1,5 +1,5 @@
 // Datos del juego · EDICIÓN 2
-const AREAS={mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica y programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],general:['General','🧠']};
+const AREAS={mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica y programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],maestro:['Docencia (maestros)','🍎'],general:['General','🧠']};
 // Edición 2 · datos nuevos (precios de referencia aproximados en pesos mexicanos; el juez los puede corregir)
 const PRODUCTS=[
  {e:'🎮',b:'Microsoft',n:'Xbox Series X',c:'Tecnología',d:'Consola Microsoft de 9.ª generación, versión con lector de discos 4K UHD Blu-ray y 1 TB de almacenamiento SSD. Juegos en 4K hasta 120 fps, compatible con Game Pass. Incluye un control inalámbrico. Nueva, en caja.',p:13999},
@@ -18,7 +18,7 @@ const PRODUCTS=[
  {e:'🌸',b:'Chanel',n:'Perfume Chanel N°5 de 100 ml',c:'Autos y lujo',d:'Eau de Parfum clásico de Chanel (creado en 1921), botella de 100 mililitros. Uno de los perfumes más famosos del mundo. Nuevo, precio de tienda departamental.',p:4950},
  {e:'🍟',b:'Ninja',n:'Freidora de aire de 5.5 litros',c:'Casa y rancho',d:'Freidora de aire digital de 5.5 litros (para 4 o 5 personas), 1,700 W, 6 funciones: freír sin aceite, hornear, asar, recalentar, deshidratar y rostizar. Canastilla antiadherente. Nueva, marca reconocida.',p:2499},
  {e:'☕',b:'Nespresso',n:'Cafetera Nespresso Vertuo',c:'Casa y rancho',d:'Cafetera de cápsulas que prepara 5 tamaños de taza, desde espresso hasta café grande de 414 ml, con crema. Se calienta en 30 segundos. Incluye cápsulas de muestra. Nueva.',p:3999},
- {e:'🐑',b:'Ganado',n:'Borrego Dorper de pie de cría',c:'Casa y rancho',d:'Borrego macho de raza Dorper (cabeza negra, cuerpo blanco) de 1 año, para reproducción, con registro. Raza muy buscada en México por su carne. Precio de criadero.',p:9000},
+ {e:'🐑',b:'Ganado',n:'Borrego Dorper de pie de cría',c:'Casa y rancho',d:'Borrego macho de raza Dorper de 1 año, para reproducción, con registro. Raza muy buscada en México por su carne. Precio de criadero.',p:9000},
  {e:'⚡',b:'Honda',n:'Generador eléctrico a gasolina 3,000 W',c:'Casa y rancho',d:'Planta de luz portátil de gasolina de 3,000 watts, motor de 4 tiempos, arranque manual, tanque para unas 8 horas a media carga y 2 contactos de 120 V. Para el rancho o cuando se va la luz. Nueva, marca japonesa.',p:21000},
  {e:'🛞',b:'Truper',n:'Carretilla de 6 pies cúbicos',c:'Casa y rancho',d:'Carretilla metálica para obra y rancho con caja de 6 pies cúbicos (unos 170 litros), llanta neumática y mangos de madera. Aguanta cargas pesadas de arena o tierra. Nueva, de ferretería.',p:1699},
  {e:'🌾',b:'Campo',n:'Paca de alfalfa (unos 25 kg)',c:'Casa y rancho',d:'Una paca rectangular de alfalfa seca para alimentar ganado y caballos, de unos 25 kilos. Precio por paca en una forrajera del centro de México.',p:220}];
@@ -71,7 +71,38 @@ const ESP=[
  {a:'administracion',q:'¿Quién es el padre de la administración científica?',o:['Henri Fayol','Frederick Taylor','Peter Drucker','Max Weber'],k:1,x:'Taylor estudió tiempos y movimientos para aumentar la productividad.'},
  {a:'general',q:'¿Qué pesa más: un kilo de algodón o un kilo de fierro?',o:['El fierro','El algodón','Pesan lo mismo','Depende del clima'],k:2,x:'Los dos pesan un kilo.'},
  {a:'general',q:'Hay 3 manzanas y tomas 2. ¿Cuántas tienes tú?',o:['1','2','3','5'],k:1,x:'Tú tomaste 2, así que tienes 2.'},
- {a:'general',q:'¿Qué tiene cuello pero no tiene cabeza?',o:['Una jirafa','Una botella','Una camisa sin botones','Un río'],k:1,x:'La botella tiene cuello… pero nunca cabeza.'}];
+ {a:'general',q:'¿Qué tiene cuello pero no tiene cabeza?',o:['Una jirafa','Una botella','Una camisa sin botones','Un río'],k:1,x:'La botella tiene cuello… pero nunca cabeza.'},
+ {a:'mecanica',q:"¿Qué hace el radiador del coche?",o:["Calienta la cabina", "Enfría el líquido refrigerante del motor", "Carga la batería", "Filtra la gasolina"],k:1,x:"El aire que pasa por sus aletas le quita calor al refrigerante."},
+ {a:'mecanica',q:"¿Qué significa ABS en un coche?",o:["Aire acondicionado", "Sistema antibloqueo de frenos", "Bolsa de aire", "Tracción en las 4 llantas"],k:1,x:"Evita que las llantas se bloqueen y el coche derrape al frenar fuerte."},
+ {a:'mecanica',q:"¿Qué aceite es más espeso en frío: 5W-30 o 20W-50?",o:["5W-30", "20W-50", "Son iguales", "Ninguno"],k:1,x:"El número antes de la W indica el espesor en frío: más alto, más espeso."},
+ {a:'medicina',q:"¿Cuál es la temperatura normal aproximada del cuerpo?",o:["34 °C", "36.5 °C", "39 °C", "41 °C"],k:1,x:"A partir de 38 °C se considera fiebre."},
+ {a:'medicina',q:"¿Qué órgano filtra la sangre y produce la orina?",o:["El hígado", "El riñón", "El bazo", "El estómago"],k:1,x:"Los riñones filtran unos 180 litros de sangre al día."},
+ {a:'medicina',q:"¿Qué hacen los glóbulos blancos?",o:["Transportan oxígeno", "Defienden al cuerpo de infecciones", "Hacen la digestión", "Mueven los músculos"],k:1,x:"Los glóbulos rojos llevan oxígeno; los blancos defienden."},
+ {a:'arquitectura',q:"¿Quién diseñó el Estadio Azteca?",o:["Pedro Ramírez Vázquez", "Luis Barragán", "Félix Candela", "Fernando Romero"],k:0,x:"Lo diseñó con Rafael Mijares y se inauguró en 1966."},
+ {a:'arquitectura',q:"¿Qué es la fachada de un edificio?",o:["El sótano", "Su cara exterior", "El techo", "Los cimientos"],k:1,x:"Es lo primero que se ve desde la calle."},
+ {a:'arquitectura',q:"¿En qué ciudad prehispánica está la Pirámide del Sol?",o:["Chichén Itzá", "Teotihuacan", "Palenque", "Monte Albán"],k:1,x:"Teotihuacan está en el Estado de México."},
+ {a:'robotica',q:"¿Qué es un algoritmo?",o:["Un tipo de robot", "Una serie de pasos ordenados para resolver un problema", "Un virus", "Un cable de datos"],k:1,x:"Una receta de cocina también es un algoritmo."},
+ {a:'robotica',q:"¿Qué lenguaje de programación se usa mucho en inteligencia artificial?",o:["HTML", "Python", "Word", "SQL Server"],k:1,x:"Python es fácil de leer y tiene muchas librerías de IA."},
+ {a:'robotica',q:"¿Qué componente es el \"cerebro\" de una computadora?",o:["La pantalla", "El procesador (CPU)", "El teclado", "La bocina"],k:1,x:"El CPU ejecuta las instrucciones de los programas."},
+ {a:'logistica',q:"¿Para qué sirve un montacargas?",o:["Para limpiar", "Para levantar y mover tarimas pesadas", "Para medir distancias", "Para empacar"],k:1,x:"Es clave en almacenes y centros de distribución."},
+ {a:'logistica',q:"¿Qué es una tarima (pallet)?",o:["Un camión", "Una plataforma para apilar y mover mercancía", "Un tipo de caja de cartón", "Una báscula"],k:1,x:"Permite mover mucha carga de una sola vez con montacargas."},
+ {a:'logistica',q:"Un envío sale el lunes a mediodía y tarda 72 horas. ¿Cuándo llega?",o:["Miércoles", "Jueves a mediodía", "Viernes", "Domingo"],k:1,x:"72 horas son 3 días: lunes + 3 = jueves."},
+ {a:'alimentos',q:"¿Qué es el gluten?",o:["Un azúcar", "Una proteína del trigo, cebada y centeno", "Una vitamina", "Un conservador"],k:1,x:"Da elasticidad a la masa del pan."},
+ {a:'alimentos',q:"¿Qué se agrega a la leche para cuajarla y hacer queso?",o:["Sal", "Cuajo", "Azúcar", "Harina"],k:1,x:"El cuajo separa la cuajada del suero."},
+ {a:'alimentos',q:"¿Cuál de estos alimentos tiene más vitamina C?",o:["Pan", "Naranja", "Arroz", "Carne de res"],k:1,x:"Los cítricos, la guayaba y el chile son ricos en vitamina C."},
+ {a:'administracion',q:"¿Qué es un KPI?",o:["Un impuesto", "Un indicador clave de desempeño", "Un tipo de préstamo", "Un programa de computadora"],k:1,x:"Ejemplo: ventas del mes o clientes nuevos."},
+ {a:'administracion',q:"¿Qué significa que un objetivo sea SMART?",o:["Que use tecnología", "Específico, medible, alcanzable, relevante y con tiempo", "Que sea secreto", "Que sea muy ambicioso"],k:1,x:"Ayuda a fijar metas claras y medibles."},
+ {a:'administracion',q:"¿Quién escribió \"La práctica de la administración\" (1954)?",o:["Peter Drucker", "Henri Fayol", "Frederick Taylor", "Elton Mayo"],k:0,x:"Drucker popularizó la administración por objetivos."},
+ {a:'general',q:"¿Qué sube pero nunca baja?",o:["El globo", "La edad", "El elevador", "La marea"],k:1,x:"Cada año sube… y nunca baja."},
+ {a:'general',q:"El papá de Juan tiene 5 hijos: Lala, Lele, Lili y Lolo. ¿Cómo se llama el quinto?",o:["Lulu", "Juan", "Lalo", "Luis"],k:1,x:"El quinto es Juan."},
+ {a:'general',q:"¿Qué es lo que, mientras más le quitas, más grande se hace?",o:["Un pastel", "Un hoyo", "Una deuda", "Una vela"],k:1,x:"Un hoyo."},
+ {a:'maestro',q:"¿Qué es la evaluación formativa?",o:["La calificación final", "La que se hace durante el curso para mejorar el aprendizaje", "La que hace el director", "Un examen de admisión"],k:1,x:"Da retroalimentación mientras todavía hay tiempo de mejorar."},
+ {a:'maestro',q:"¿Quién propuso la \"zona de desarrollo próximo\"?",o:["Lev Vygotsky", "Jean Piaget", "B. F. Skinner", "Paulo Freire"],k:0,x:"Es lo que el alumno puede lograr con ayuda de alguien más."},
+ {a:'maestro',q:"¿Quién escribió \"Pedagogía del oprimido\"?",o:["Paulo Freire", "John Dewey", "María Montessori", "Howard Gardner"],k:0,x:"El educador brasileño la publicó en 1968."},
+ {a:'maestro',q:"¿Qué es el aprendizaje basado en proyectos?",o:["Hacer solo exámenes", "Que los alumnos aprendan resolviendo un proyecto real", "Copiar resúmenes", "Ver videos en clase"],k:1,x:"Se aprende investigando, creando y presentando un producto."},
+ {a:'maestro',q:"¿Qué es la taxonomía de Bloom?",o:["Una lista de flores", "Una clasificación de niveles de pensamiento: recordar, comprender, aplicar…", "Un reglamento escolar", "Un método para leer rápido"],k:1,x:"Sirve para plantear objetivos de aprendizaje de distinta dificultad."},
+ {a:'maestro',q:"¿Qué es la educación inclusiva?",o:["Separar a los alumnos por calificaciones", "Que todos aprendan juntos atendiendo sus diferencias", "Clases solo en línea", "Escuelas privadas"],k:1,x:"Busca quitar barreras para que nadie se quede fuera."}
+];
 
 const STOCKS=[
  {t:'MELI',n:'Mercado Libre',e:'🛒',d:'Compras en línea',p:220},

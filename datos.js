@@ -1,6 +1,6 @@
 // Datos del juego La Gran Apuesta del Rancho
 /* ===================== DATOS ===================== */
-const AREAS={mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica y programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],general:['General','🧠']};
+const AREAS={mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica y programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],maestro:['Docencia (maestros)','🍎'],general:['General','🧠']};
 const DEF_TEAMS=[
  {name:'Equipo Rojo',members:[['Tío Humberto','mecanica'],['Fer','medicina'],['Mahetzi','logistica'],['Leo','arquitectura'],['Rafa','robotica'],['Wany','general'],['Ary','general'],['Noé','general']]},
  {name:'Equipo Azul',members:[['Emiliano','mecanica'],['Jay','alimentos'],['Ángel','arquitectura'],['Emanuel','general'],['Logan','administracion'],['Fany','general'],['Lalo','general'],['Nati','general']]}];
@@ -78,7 +78,38 @@ const ESP=[
  {a:'administracion',q:'¿Qué es el punto de equilibrio?',o:['Cuando ganas el doble','Cuando los ingresos igualan a los costos totales','Cuando no tienes deudas','Cuando vendes todo el inventario'],k:1,x:'No ganas ni pierdes: a partir de ahí cada venta ya es ganancia.'},
  {a:'general',q:'Si me nombras, desaparezco. ¿Qué soy?',o:['Un secreto','El silencio','Una sombra','El aire'],k:1,x:'En cuanto dices "silencio", ya no hay silencio.'},
  {a:'general',q:'Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuánto pesa el ladrillo?',o:['1.5 kg','2 kg','1 kg','3 kg'],k:1,x:'Si medio ladrillo pesa 1 kg, el ladrillo completo pesa 2 kg.'},
- {a:'general',q:'¿Cuántos meses del año tienen 28 días?',o:['1','2','6','12'],k:3,x:'¡Todos! Los 12 meses tienen por lo menos 28 días.'}];
+ {a:'general',q:'¿Cuántos meses del año tienen 28 días?',o:['1','2','6','12'],k:3,x:'¡Todos! Los 12 meses tienen por lo menos 28 días.'},
+ {a:'mecanica',q:"¿Qué pieza genera la chispa en un motor de gasolina?",o:["La bujía", "El alternador", "El radiador", "El amortiguador"],k:0,x:"La bujía enciende la mezcla de aire y gasolina en cada cilindro."},
+ {a:'mecanica',q:"¿Para qué sirve el clutch (embrague)?",o:["Para frenar", "Para separar el motor de la transmisión y poder cambiar de velocidad", "Para encender las luces", "Para enfriar el aceite"],k:1,x:"Al pisarlo, el motor deja de mover la caja y puedes meter otra velocidad."},
+ {a:'mecanica',q:"¿Cada cuánto conviene revisar la presión de las llantas?",o:["Una vez al año", "Cada mes y antes de un viaje largo", "Solo cuando se ponchan", "Cada 5 años"],k:1,x:"Una llanta baja gasta más gasolina y se desgasta más rápido."},
+ {a:'medicina',q:"¿Cuántos huesos tiene una mano humana (con muñeca)?",o:["12", "27", "54", "8"],k:1,x:"Son 27: 8 del carpo, 5 metacarpianos y 14 falanges."},
+ {a:'medicina',q:"¿Qué vitamina ayuda a que la sangre coagule?",o:["Vitamina C", "Vitamina K", "Vitamina D", "Vitamina A"],k:1,x:"Sin vitamina K las heridas tardarían mucho en dejar de sangrar."},
+ {a:'medicina',q:"¿Qué es la hipertensión?",o:["Azúcar alta", "Presión arterial alta", "Temperatura alta", "Colesterol bajo"],k:1,x:"Se considera alta a partir de 130/80 mmHg de forma constante."},
+ {a:'arquitectura',q:"¿Quién diseñó la Biblioteca Vasconcelos de la CDMX?",o:["Alberto Kalach", "Luis Barragán", "Tadao Ando", "Mario Pani"],k:0,x:"Se inauguró en 2006 y la llaman la \"megabiblioteca\"."},
+ {a:'arquitectura',q:"¿Qué es una losa en una construcción?",o:["Una ventana", "El elemento horizontal plano que forma pisos y techos", "Un tipo de pintura", "Una escalera"],k:1,x:"Normalmente es de concreto armado con varilla."},
+ {a:'arquitectura',q:"¿Qué escala usarías para dibujar una casa completa en una hoja?",o:["1:1", "1:100", "10:1", "1:2"],k:1,x:"En 1:100, cada centímetro del dibujo equivale a un metro real."},
+ {a:'robotica',q:"¿Qué significa \"IA\"?",o:["Internet Avanzado", "Inteligencia Artificial", "Imagen Animada", "Instrucción Automática"],k:1,x:"Son sistemas que aprenden y toman decisiones a partir de datos."},
+ {a:'robotica',q:"En programación, ¿qué es una variable?",o:["Un error", "Un espacio para guardar un dato que puede cambiar", "Un virus", "Un tipo de cable"],k:1,x:"Por ejemplo: puntos = 10, y luego puntos = 15."},
+ {a:'robotica',q:"¿Qué placa electrónica es muy usada para aprender robótica?",o:["Arduino", "Excel", "Bluetooth", "USB"],k:0,x:"Arduino es barata, programable y muy popular en escuelas."},
+ {a:'logistica',q:"¿Qué es el inventario?",o:["La lista de empleados", "Los productos y materiales que la empresa tiene guardados", "El dinero en el banco", "El horario de entregas"],k:1,x:"Tener demasiado cuesta dinero; tener muy poco detiene ventas."},
+ {a:'logistica',q:"¿Qué son los Incoterms?",o:["Impuestos de importación", "Reglas internacionales que dicen quién paga y responde por cada parte del envío", "Códigos de barras", "Tipos de camiones"],k:1,x:"Por ejemplo, FOB o CIF, publicadas por la Cámara de Comercio Internacional."},
+ {a:'logistica',q:"Un almacén surte 120 pedidos en 8 horas. ¿Cuántos pedidos por hora?",o:["12", "15", "20", "960"],k:1,x:"120 ÷ 8 = 15 pedidos por hora."},
+ {a:'alimentos',q:"¿Qué nutriente da más energía por gramo?",o:["Proteína", "Grasa", "Carbohidrato", "Agua"],k:1,x:"La grasa da 9 kcal por gramo; proteínas y carbohidratos dan 4."},
+ {a:'alimentos',q:"¿Qué indica la fecha de caducidad?",o:["Cuándo se fabricó", "El último día para consumirlo con seguridad", "Cuándo sabe mejor", "El precio"],k:1,x:"La de \"consumo preferente\" es de calidad; la de caducidad es de seguridad."},
+ {a:'alimentos',q:"¿Qué bacteria se asocia mucho con intoxicaciones por pollo o huevo crudo?",o:["Salmonella", "Lactobacillus", "Penicillium", "Levadura"],k:0,x:"Se evita cocinando bien y lavando superficies."},
+ {a:'administracion',q:"¿Qué es un organigrama?",o:["Un calendario", "Un dibujo de la estructura de la organización y quién reporta a quién", "Un estado financiero", "Un tipo de contrato"],k:1,x:"Muestra áreas, puestos y líneas de autoridad."},
+ {a:'administracion',q:"¿Cuál de estas NO es una etapa del proceso administrativo?",o:["Planeación", "Organización", "Control", "Publicidad"],k:3,x:"Las etapas clásicas son planeación, organización, dirección y control."},
+ {a:'administracion',q:"¿Qué es la misión de una empresa?",o:["Su meta de ventas", "Su razón de ser: qué hace, para quién y para qué", "Su logotipo", "Su lista de precios"],k:1,x:"La visión es a dónde quiere llegar; la misión, por qué existe."},
+ {a:'general',q:"¿Qué se moja mientras seca?",o:["El sol", "La toalla", "El jabón", "La lluvia"],k:1,x:"¡La toalla!"},
+ {a:'general',q:"Un tren eléctrico va hacia el norte. ¿Hacia dónde se va su humo?",o:["Al norte", "Al sur", "Hacia arriba", "No echa humo: es eléctrico"],k:3,x:"Los trenes eléctricos no echan humo."},
+ {a:'general',q:"¿Cuántos animales de cada especie metió Moisés en el arca?",o:["Dos", "Siete", "Uno", "Ninguno: fue Noé"],k:3,x:"El arca fue de Noé, no de Moisés."},
+ {a:'maestro',q:"¿Qué es una planeación didáctica?",o:["Un examen final", "El documento donde el maestro organiza objetivos, actividades y evaluación", "La lista de asistencia", "El reglamento escolar"],k:1,x:"Ayuda a que cada clase tenga un propósito claro."},
+ {a:'maestro',q:"¿Quién propuso la teoría de las inteligencias múltiples?",o:["Jean Piaget", "Howard Gardner", "Lev Vygotsky", "María Montessori"],k:1,x:"Gardner la presentó en 1983 en su libro \"Estructuras de la mente\"."},
+ {a:'maestro',q:"¿Qué es la evaluación diagnóstica?",o:["La que se hace al final del curso", "La que se hace al inicio para saber qué saben los alumnos", "Un examen médico", "Una tarea de castigo"],k:1,x:"Sirve para planear desde lo que el grupo ya sabe."},
+ {a:'maestro',q:"¿Qué autor es famoso por las etapas del desarrollo cognitivo de los niños?",o:["Jean Piaget", "Paulo Freire", "Howard Gardner", "John Dewey"],k:0,x:"Sensoriomotora, preoperacional, operaciones concretas y operaciones formales."},
+ {a:'maestro',q:"Según Ausubel, ¿qué es el aprendizaje significativo?",o:["Memorizar sin entender", "Relacionar lo nuevo con lo que el alumno ya sabe", "Aprender solo con videos", "Copiar del pizarrón"],k:1,x:"Lo nuevo se \"ancla\" a conocimientos previos."},
+ {a:'maestro',q:"¿Qué es una rúbrica?",o:["Una firma", "Una tabla con criterios y niveles para evaluar un trabajo", "Un tipo de examen oral", "Un premio escolar"],k:1,x:"Hace la calificación más clara y justa."}
+];
 
 // Bolsa: precios de juego (no reales), empresas reales
 const STOCKS=[
