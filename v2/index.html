@@ -56,7 +56,7 @@ main{max-width:1500px;margin:auto;padding:22px 18px 120px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .gc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;display:flex;flex-direction:column;text-align:left;overflow:hidden;font-weight:400;min-height:0}
 .gc:hover{background:#166a4b;transform:translateY(-2px)}
-.gc .im{aspect-ratio:16/8;background:#0005 center/cover no-repeat;display:grid;place-items:center;font-size:56px}
+.gc .im{aspect-ratio:16/8;background:#0005;display:grid;place-items:center;font-size:56px;position:relative;overflow:hidden}.gc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gc .tx{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .gc h3{font-size:22px;color:var(--gold);margin:0}
 .tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 9px;border-radius:99px;background:#0005;margin-right:4px}
@@ -82,7 +82,7 @@ main{max-width:1500px;margin:auto;padding:22px 18px 120px}
 .fb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fb button{padding:6px 10px;min-height:38px;font-size:14px}.fb input{max-width:170px;min-height:38px;padding:6px 10px}
 .prod{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:center}
 @media(max-width:800px){.prod{grid-template-columns:1fr}}
-.pimg{aspect-ratio:4/3;border-radius:20px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-size:110px;box-shadow:0 10px 30px #0007}
+.pimg{aspect-ratio:4/3;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:110px;box-shadow:0 10px 30px #0007;position:relative;overflow:hidden}.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .prod h3{font-size:clamp(26px,3.6vw,40px)}
 .money{font-family:'Lilita One';font-size:clamp(46px,9vw,96px);color:var(--gold);text-shadow:0 4px 0 #0006}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
@@ -351,7 +351,7 @@ V.lobby=()=>{const cols=[[null,'Sin equipo'],[0,S.teams[0].name],[1,S.teams[1].n
  <div class="row" style="margin-top:18px"><button class="big" data-act="go" data-v="home" ${team(0).length&&team(1).length?'':'disabled'}>Empezar a jugar</button><span class="hint">Necesitas al menos 1 jugador en cada equipo.</span></div>
  <details class="panel"><summary>Opciones de la sala</summary><div class="row" style="margin-top:10px"><input id="tn0" value="${esc(S.teams[0].name)}" style="max-width:220px" aria-label="Nombre del equipo 1"><input id="tn1" value="${esc(S.teams[1].name)}" style="max-width:220px" aria-label="Nombre del equipo 2"><button data-act="tnames">Guardar nombres</button><button data-act="newroom">Crear sala nueva</button><button data-act="reset">Reiniciar todo</button></div></details></div></section>`};
 V.home=()=>`<div class="ttl"><h2>Elige el juego</h2><span class="step">Sala ${esc(S.code)}</span></div>
- <div class="grid">${GAMES.map(g=>`<button class="gc" data-act="start" data-v="${g.k}"><span class="im" style="${img(GIMG[g.k])?`background-image:url(${img(GIMG[g.k])})`:''}">${img(GIMG[g.k])?'':g.e}</span><span class="tx"><h3>${g.e} ${g.t}</h3><span><span class="tag ${g.m==='Individual'?'ind':''}">${g.m}</span><span class="tag">con apuestas</span></span><span class="mut small">${g.d}</span></span></button>`).join('')}</div>
+ <div class="grid">${GAMES.map(g=>`<button class="gc" data-act="start" data-v="${g.k}"><span class="im">${g.e}${img(GIMG[g.k])?`<img src="${img(GIMG[g.k])}" alt="" onerror="this.remove()">`:''}</span><span class="tx"><h3>${g.e} ${g.t}</h3><span><span class="tag ${g.m==='Individual'?'ind':''}">${g.m}</span><span class="tag">con apuestas</span></span><span class="mut small">${g.d}</span></span></button>`).join('')}</div>
  <div class="panel"><h3 style="color:var(--gold)">Programa sugerido · 45 minutos</h3><div class="prog">${[['1. Precio justo','hasta 12 productos'],['2. Trivia','hasta 10 preguntas'],['3. Especialistas','hasta 20 preguntas'],['4. Duelos','hasta 10 duelos'],['5. Podio','Premiación · 5 min']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div>
  <div class="panel"><h3 style="color:var(--gold)">Últimas jugadas</h3>${S.log.slice(0,6).map(l=>`<div class="small">${l.t<0?'⚖️':l.a>=0?'🟢':'🔴'} ${l.t<0?'':esc(S.teams[l.t].name)+' '+(l.a>=0?'+':'')+l.a+' · '}${esc(l.w)}</div>`).join('')||'<p class="hint">Aún no hay jugadas.</p>'}</div>
  <details class="panel"><summary>Créditos de las imágenes</summary><div class="cred">${Object.values(CRED).map(c=>`<div>${esc(c.t.replace('File:',''))} · autor: ${esc(c.a)} · ${esc(c.l)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">ver en Wikimedia Commons</a></div>`).join('')}</div></details>`;
@@ -365,7 +365,7 @@ function res(o){if(!o)return'';if(o.w<0)return `<div class="banner">¡Empate! Na
 
 V.pj=()=>{const g=S.g,p=PRODUCTS[g.item],price=g.fix??p.p,im=img('p'+g.item);
  const head=`<div class="ttl"><span class="tem">💲</span><h2>Precio justo</h2><span class="step">${esc(p.c)}</span><span class="step">Equipo</span>${rnd2()}</div>
- <div class="panel prod"><div class="pimg" style="${im?`background-image:url(${im})`:''}">${im?'':p.e}</div><div><h3>${esc(p.n)}</h3><p style="font-size:20px">${esc(p.d)}</p><p class="hint">¿Cuánto cuesta nuevo en México? Gana el equipo con la <b>menor diferencia</b>, ya sea que se pase o le falte.</p></div></div>`;
+ <div class="panel prod"><div class="pimg">${p.e}${im?`<img src="${im}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div><div><h3>${esc(p.n)}</h3><p style="font-size:20px">${esc(p.d)}</p><p class="hint">¿Cuánto cuesta nuevo en México? Gana el equipo con la <b>menor diferencia</b>, ya sea que se pase o le falte.</p></div></div>`;
  if(g.ph==='vote')return head+voteView();
  if(g.ph==='bet')return head+betView();
  if(g.ph==='input')return head+waitAns('Precio');

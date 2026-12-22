@@ -39,7 +39,7 @@ main{max-width:560px;margin:auto;padding:18px 16px 60px}
 .opt .s{font-size:26px}
 .opt.dim{filter:grayscale(.85) brightness(.45)}.opt.good{outline:4px solid #fff}
 .ok{color:#4ade80;font-weight:800}
-.pimg{aspect-ratio:4/3;border-radius:16px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-size:80px;margin-bottom:10px}
+.pimg{aspect-ratio:4/3;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:80px;margin-bottom:10px;position:relative;overflow:hidden}.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.quick button{min-height:44px;padding:6px}
 .x2{border:2px dashed var(--gold);margin:6px 0}.x2.on{background:var(--gold);color:#2a1d00}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);min-height:40px}
@@ -137,7 +137,7 @@ function betView(){const g=st.g,t=myT();
  ${x2ok?`<button class="x2 ${betUI.x2?'on':''}" data-act="x2">${betUI.x2?'Comodín x2 ACTIVADO':'Usar comodín x2 (una vez en todo el juego)'}</button>`:'<p class="small mut">Su comodín x2 ya se usó.</p>'}
  <button class="big" data-act="bet">Apostar ${betUI.b} fichas</button></div>`}
 function numInput(label,act,ph){const k=key(act);return `<form class="card" data-form="${act}"><p class="q">${label}</p><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="${ph}" aria-label="${label}"><button class="big" style="margin-top:10px">Enviar</button>${sent[k]!=null?`<p class="ok">✔ Enviado: ${fmt(sent[k])}</p>`:''}</form>`}
-function prodCard(it){return `<div class="card"><div class="pimg" style="${img(it.img)}">${it.img?'':it.e}</div><h2 style="font-size:22px">${esc(it.n)}</h2><p>${esc(it.d)}</p></div>`}
+function prodCard(it){return `<div class="card"><div class="pimg">${it.e}${it.img?`<img src="${esc(it.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div><h2 style="font-size:22px">${esc(it.n)}</h2><p>${esc(it.d)}</p></div>`}
 function waitCard(e,t,s){return `<div class="card hero"><div class="e">${e}</div><h2 class="title">${t}</h2>${s?`<p>${s}</p>`:''}</div>`}
 
 V.pj=()=>{const g=st.g,t=myT();if(g.ph==='vote')return prodCard(g.item)+voteView();if(g.ph==='bet')return prodCard(g.item)+betView();
