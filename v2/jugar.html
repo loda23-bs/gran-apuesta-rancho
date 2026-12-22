@@ -76,6 +76,14 @@ button{transition:transform .1s}button:active{transform:scale(.95)}
 .st.u{animation:flashU 1.6s}.st.d{animation:flashD 1.6s}
 .top .ch{transition:transform .3s}.top .ch.bump{animation:beat .5s}
 </style>
+<style>
+.slide{text-align:center;padding:26px 16px;animation:zoomIn .5s both}
+.slide .sl-e{font-size:96px;line-height:1;display:inline-block;animation:bob 2.2s ease-in-out .5s infinite}
+.slide h2{color:var(--gold);font-size:28px;margin:.4em 0 .2em}
+.slide p{font-size:18px}
+.sl-x{display:flex;justify-content:center;gap:18px;font-size:44px;margin-top:14px}.sl-x span{display:inline-block;animation:zoomIn .5s both}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}.dots i{width:10px;height:10px;border-radius:50%;background:#fff3}.dots i.on{background:var(--gold);width:28px;border-radius:99px}
+</style>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -117,7 +125,7 @@ function joinView(){return `<div class="hero"><div class="e">🎄</div><h1 class
 
 const V={};
 function voteView(){const g=st.g,t=myT(),el=g.elig?g.elig[t]:[];const mine=myVote[g.id];
- return `<div class="card"><h2 class="title">🗳️ Voten</h2><p>¿Quién representa a tu equipo en esta ronda?</p>${tl()}<div class="list">${el.map(id=>`<button class="vbtn ${mine===id?'on':''}" data-act="vote" data-v="${id}">${esc(pn(id))}${id===pid?' (tú)':''}</button>`).join('')||'<p class="mut">Esperando…</p>'}</div>${mine?'<p class="ok">✔ Voto enviado. Puedes cambiarlo antes de que cierre.</p>':''}<p class="small mut">Solo aparecen los que aún no han jugado.</p></div>`}
+ return `<div class="card"><h2 class="title">🗳️ Voten</h2><p>¿Quién representa a tu equipo en <b>todo este juego</b>?</p>${tl()}<div class="list">${el.map(id=>`<button class="vbtn ${mine===id?'on':''}" data-act="vote" data-v="${id}">${esc(pn(id))}${id===pid?' (tú)':''}</button>`).join('')||'<p class="mut">Esperando…</p>'}</div>${mine?'<p class="ok">✔ Voto enviado. Puedes cambiarlo antes de que cierre.</p>':''}<p class="small mut">Solo aparecen los que aún no han sido representantes.</p></div>`}
 function betView(){const g=st.g,t=myT();
  if(!isRep())return `<div class="card hero"><div class="e">🎤</div><h2 class="title">${esc(pn(g.reps[t]))} representa a tu equipo</h2><p>Está decidiendo cuántas fichas apostar. ¡Díganle en voz alta!</p></div>`;
  if(g.got&&g.got[t])return `<div class="card hero"><div class="e">✅</div><h2 class="title">Apuesta enviada</h2><p>Esperando al otro equipo…</p></div>`;
@@ -133,7 +141,7 @@ function prodCard(it){return `<div class="card"><div class="pimg" style="${img(i
 function waitCard(e,t,s){return `<div class="card hero"><div class="e">${e}</div><h2 class="title">${t}</h2>${s?`<p>${s}</p>`:''}</div>`}
 
 V.pj=()=>{const g=st.g,t=myT();if(g.ph==='vote')return prodCard(g.item)+voteView();if(g.ph==='bet')return prodCard(g.item)+betView();
- if(g.ph==='input'){if(isRep()&&!g.got[t])return prodCard(g.item)+numInput('¿Cuánto cuesta? (pesos)','pj','Precio');return prodCard(g.item)+waitCard(isRep()?'✅':'✍️',isRep()?'Precio enviado':esc(pn(g.reps[t]))+' está escribiendo el precio','Gana el más cercano SIN PASARSE.')}
+ if(g.ph==='input'){if(isRep()&&!g.got[t])return prodCard(g.item)+numInput('¿Cuánto cuesta? (pesos)','pj','Precio');return prodCard(g.item)+waitCard(isRep()?'✅':'✍️',isRep()?'Precio enviado':esc(pn(g.reps[t]))+' está escribiendo el precio','Gana el que tenga la menor diferencia con el precio real.')}
  if(g.ph==='ready')return prodCard(g.item)+waitCard('🥁','¡Mira la tele!','Ya se va a revelar el precio.');
  const w=g.out.w;return prodCard(g.item)+`<div class="card"><p>Precio de referencia</p><div class="win">$${fmt(g.price)}</div>${[0,1].map(i=>`<p>${esc(st.teams[i].name)}: <b>$${fmt(g.ans[i])}</b></p>`).join('')}<div class="win pop">${w<0?'Empate':w===t?'¡Ganó tu equipo! 🎉':'Ganó el otro equipo'}</div></div>`};
 V.tr=()=>{const g=st.g;if(g.ph==='show')return waitCard('🧠','Trivia · '+esc(g.q.c),'Prepárate: todos contestan. Los 3 más cercanos ganan 12, 8 y 4 fichas.');
@@ -177,6 +185,7 @@ function render(){if(!code){paint('<div class="hero"><div class="e">📷</div><h
  if(!m){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}
  if(m.t==null){paint(waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.'),'lobby');return}
  const g=st.g;let h;
+ if(st.scr==='intro'&&st.intro){const it=st.intro,x=it.s;paint(`<div class="card"><p class="small mut" style="text-align:center">${it.ge} ${esc(it.g)} · Cómo se juega ${it.i+1} de ${it.n}</p><div class="slide"><div class="sl-e">${x.e}</div><h2>${esc(x.t)}</h2><p>${x.d}</p><div class="sl-x">${x.x.map((e,k)=>`<span style="animation-delay:${.4+k*.15}s">${e}</span>`).join('')}</div><div class="dots">${Array.from({length:it.n},(_,k)=>`<i class="${k===it.i?'on':''}"></i>`).join('')}</div></div></div><p class="small mut" style="text-align:center">La tele va pasando la explicación.</p>`,'intro'+it.k+it.i);return}
  if(st.scr==='end'){const ppl=Object.entries(st.players).filter(([,p])=>p.t!=null).sort((a,b)=>b[1].c-a[1].c),pos=ppl.findIndex(([id])=>id===pid)+1,w=st.teams[0].chips===st.teams[1].chips?-1:st.teams[0].chips>st.teams[1].chips?0:1;h=`<div class="card hero pop"><div class="e">${w===m.t?'👑':'🏆'}</div><h2 class="title">${w<0?'Empate':esc(st.teams[w].name)+' va ganando'}</h2><p>Tú vas en el lugar <b>${pos}</b> de ${ppl.length} con <b>${m.c}</b> fichas.</p></div>`}
  else if(!g||!V[g.k])h=waitCard('🎰','Tu equipo: '+esc(st.teams[m.t].name),'Esperando el siguiente juego… mira la tele.');
  else h=V[g.k]();
