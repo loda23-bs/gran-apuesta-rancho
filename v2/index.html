@@ -208,8 +208,7 @@ const GAMES=[
  {k:'pj',e:'💲',t:'Precio justo',m:'Equipo',d:'El representante escribe el precio desde su celular. Gana el que tenga la menor diferencia con el precio real.'},
  {k:'tr',e:'🧠',t:'Trivia',m:'Individual',d:'Todos contestan un número en su celular. Los 3 más cercanos ganan 12, 8 y 4 fichas para ellos y su equipo.'},
  {k:'es',e:'🎡',t:'Retos de especialista',m:'Individual',d:'Ruleta de áreas y preguntas A-B-C-D para todos. Los especialistas solo aconsejan. Fallar quita 2 fichas personales.'},
- {k:'du',e:'⚔️',t:'Duelo 1 vs 1',m:'Individual',d:'Un Verde contra un Nieve. El primero que acierte gana 8 fichas personales y 15 para su equipo.'},
- {k:'su',e:'✉️',t:'Subasta de sobres',m:'Equipo',d:'Sobres navideños: regalos, carbón, robos ninja, dados y más. El representante puja en secreto.'}];
+ {k:'du',e:'⚔️',t:'Duelo 1 vs 1',m:'Individual',d:'Un Verde contra un Nieve. El primero que acierte gana 8 fichas personales y 15 para su equipo.'},];
 const GIMG={pj:'g_pj',tr:'g_tr',es:'g_es',du:'g_du',bo:'g_bo',su:'g_su'};
 
 /* ============ ESTADO ============ */
@@ -348,7 +347,7 @@ V.lobby=()=>{const cols=[[null,'Sin equipo'],[0,S.teams[0].name],[1,S.teams[1].n
  <details class="panel"><summary>Opciones de la sala</summary><div class="row" style="margin-top:10px"><input id="tn0" value="${esc(S.teams[0].name)}" style="max-width:220px" aria-label="Nombre del equipo 1"><input id="tn1" value="${esc(S.teams[1].name)}" style="max-width:220px" aria-label="Nombre del equipo 2"><button data-act="tnames">Guardar nombres</button><button data-act="newroom">Crear sala nueva</button><button data-act="reset">Reiniciar todo</button></div></details></div></section>`};
 V.home=()=>`<div class="ttl"><h2>Elige el juego</h2><span class="step">Sala ${esc(S.code)}</span></div>
  <div class="grid">${GAMES.map(g=>`<button class="gc" data-act="start" data-v="${g.k}"><span class="im" style="${img(GIMG[g.k])?`background-image:url(${img(GIMG[g.k])})`:''}">${img(GIMG[g.k])?'':g.e}</span><span class="tx"><h3>${g.e} ${g.t}</h3><span><span class="tag ${g.m==='Individual'?'ind':''}">${g.m}</span><span class="tag">con apuestas</span></span><span class="mut small">${g.d}</span></span></button>`).join('')}</div>
- <div class="panel"><h3 style="color:var(--gold)">Programa sugerido · 45 minutos</h3><div class="prog">${[['1. Precio justo','hasta 12 productos'],['2. Trivia','hasta 10 preguntas'],['3. Especialistas','hasta 20 preguntas'],['4. Duelos','hasta 10 duelos'],['5. Subasta','6 sobres'],['6. Podio','Premiación · 5 min']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div>
+ <div class="panel"><h3 style="color:var(--gold)">Programa sugerido · 45 minutos</h3><div class="prog">${[['1. Precio justo','hasta 12 productos'],['2. Trivia','hasta 10 preguntas'],['3. Especialistas','hasta 20 preguntas'],['4. Duelos','hasta 10 duelos'],['5. Podio','Premiación · 5 min']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div>
  <div class="panel"><h3 style="color:var(--gold)">Últimas jugadas</h3>${S.log.slice(0,6).map(l=>`<div class="small">${l.t<0?'⚖️':l.a>=0?'🟢':'🔴'} ${l.t<0?'':esc(S.teams[l.t].name)+' '+(l.a>=0?'+':'')+l.a+' · '}${esc(l.w)}</div>`).join('')||'<p class="hint">Aún no hay jugadas.</p>'}</div>
  <details class="panel"><summary>Créditos de las imágenes</summary><div class="cred">${Object.values(CRED).map(c=>`<div>${esc(c.t.replace('File:',''))} · ${esc(c.a)} · ${esc(c.l)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>`).join('')}</div></details>`;
 
