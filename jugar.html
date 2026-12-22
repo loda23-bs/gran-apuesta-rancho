@@ -89,7 +89,7 @@ const fmt=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:2});
 const code=(new URLSearchParams(location.search).get('s')||'').replace(/\D/g,'');
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let pid=ls.get('ap-pid');if(!pid){pid=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);ls.set('ap-pid',pid)}
-let lastPk='',lastC=null,st=null,recv=0,sb=null,sent={},betUI={b:10,x2:false},myVote={},joining=false;
+let localJoin=null,lastPk='',lastC=null,st=null,recv=0,sb=null,sent={},betUI={b:10,x2:false},myVote={},joining=false;
 
 function toast(t){$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('toast').innerHTML='',2500)}
 async function send(tipo,data={}){if(!sb)return false;if(st&&st.g)data.r=st.g.id;try{const {error}=await sb.from('ap_acciones').insert({code,pid,tipo,data});if(error){toast('No se envió, intenta otra vez');return false}if(navigator.vibrate)navigator.vibrate(30);return true}catch(e){toast('Sin conexión, intenta otra vez');return false}}
@@ -113,7 +113,7 @@ function joinView(){return `<div class="hero"><div class="e">🎰</div><h1 class
  <form class="card" id="jf"><label>Tu nombre<input id="jn" maxlength="24" autocomplete="nickname" placeholder="¿Cómo te dicen?" required value="${esc(ls.get('ap-name')||'')}"></label>
  <label style="display:block;margin-top:12px">¿Qué estudias o a qué te dedicas?<select id="ja">${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${ls.get('ap-area')===k?'selected':''}>${v[1]} ${v[0]}</option>`).join('')}</select></label>
  <p class="small mut">Sirve para los retos de especialista: si la pregunta es de tu área, tú no contestas, solo aconsejas.</p>
- <button class="big" ${joining?'disabled':''}>${joining?'Entrando…':'Entrar a la sala'}</button></form>`}
+ <button class="big">Entrar a la sala</button></form>`}
 
 const V={};
 function voteView(){const g=st.g,t=myT(),el=g.elig?g.elig[t]:[];const mine=myVote[g.id];
@@ -162,17 +162,25 @@ V.su=()=>{const g=st.g,t=myT();if(g.ph==='vote')return waitCard('✉️','Subast
  if(g.ph==='ready')return waitCard('🥁','¡Mira la tele!','Ya se revelan las pujas.');
  return `<div class="card hero pop">${g.eff?`<div class="e">${g.eff.e}</div><h2 class="title">${esc(g.eff.t)}</h2><p>${esc(g.eff.d)}</p><p><b>${esc(g.msg||'')}</b></p><p>${g.win===t?'Se lo llevó tu equipo':'Se lo llevó el otro equipo'}</p>`:'<h2 class="title">Nadie pujó</h2>'}</div>`};
 
-function render(){if(!code){$('app').innerHTML='<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>';return}
- if(!st){return}header();const m=me();
- if(!m){$('app').innerHTML=joinView();return}
- if(m.t==null){$('app').innerHTML=waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.');return}
+let lastHtml='';
+const CDRE=/<div class="cd" data-end="(\d+)">\d+<\/div>/g;
+function paint(h,pk){const hn=h.replace(CDRE,'<CD>');if(hn===lastHtml){const m=[...h.matchAll(CDRE)];document.querySelectorAll('#app .cd[data-end]').forEach((el,i)=>{if(m[i])el.dataset.end=m[i][1]});return}const ap=$('app'),keep={};let fid=null,s0=null,s1=null;
+ ap.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{keep[el.id]=el.type==='checkbox'?el.checked:el.value});
+ const ae=document.activeElement;if(ae&&ae.id&&ap.contains(ae)){fid=ae.id;try{s0=ae.selectionStart;s1=ae.selectionEnd}catch(e){}}
+ ap.innerHTML=h;lastHtml=hn;
+ for(const[id,v] of Object.entries(keep)){const el=$(id);if(!el||el.type==='range')continue;if(el.type==='checkbox')el.checked=v;else if(v!==''||el.tagName==='SELECT')el.value=v}
+ if(fid&&$(fid)){const el=$(fid);el.focus({preventScroll:true});try{if(s0!=null)el.setSelectionRange(s0,s1)}catch(e){}}
+ if(pk!==lastPk){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk}}
+function render(){if(!code){paint('<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>','nocode');return}
+ const jw=n=>waitCard('🙌','¡Ya estás dentro, '+esc(n)+'!','Espera a que el anfitrión te mande a un equipo.');
+ if(!st){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}header();const m=me();
+ if(!m){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}
+ if(m.t==null){paint(waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.'),'lobby');return}
  const g=st.g;let h;
  if(st.scr==='end'){const ppl=Object.entries(st.players).filter(([,p])=>p.t!=null).sort((a,b)=>b[1].c-a[1].c),pos=ppl.findIndex(([id])=>id===pid)+1,w=st.teams[0].chips===st.teams[1].chips?-1:st.teams[0].chips>st.teams[1].chips?0:1;h=`<div class="card hero pop"><div class="e">${w===m.t?'👑':'🏆'}</div><h2 class="title">${w<0?'Empate':esc(st.teams[w].name)+' va ganando'}</h2><p>Tú vas en el lugar <b>${pos}</b> de ${ppl.length} con <b>${m.c}</b> fichas.</p></div>`}
  else if(!g||!V[g.k])h=waitCard('🎰','Tu equipo: '+esc(st.teams[m.t].name),'Esperando el siguiente juego… mira la tele.');
  else h=V[g.k]();
- const ae=document.activeElement,keep=ae&&ae.id==='ni'?ae.value:null;
- $('app').innerHTML=h;
- const pk=st.scr+':'+(g?g.id+g.ph:'')+':'+m.t;if(pk!==lastPk){const ap=$('app');ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk}if(keep!=null&&$('ni')){$('ni').value=keep;$('ni').focus()}}
+ paint(h,st.scr+':'+(g?g.id+g.ph:'')+':'+m.t)}
 
 const A={
  vote(v){myVote[st.g.id]=v;send('vote',{for:v});render()},
@@ -184,11 +192,11 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act]&&A[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.id==='br'){betUI.b=+e.target.value;$('bv').textContent=betUI.b;const bb=document.querySelector('[data-act=bet]');if(bb)bb.textContent='Apostar '+betUI.b+' fichas'}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
- if(f.id==='jf'){const n=$('jn').value.trim(),a=$('ja').value;if(!n)return;ls.set('ap-name',n);ls.set('ap-area',a);joining=true;render();await send('join',{n,a});setTimeout(()=>{joining=false;fetchState()},2500);return}
- const act=f.dataset.form;if(act){const raw=$('ni').value,v=parseFloat(raw.replace(/,/g,'').replace(/[^0-9.\-]/g,''));if(!isFinite(v)){toast('Escribe un número');return}if(await send('ans',{v})){sent[key(act)]=v;$('ni').value='';render()}}});
+ if(f.id==='jf'){const n=$('jn').value.trim(),a=$('ja').value;if(!n){$('jn').focus();return}ls.set('ap-name',n);ls.set('ap-area',a);localJoin=n;ls.set('ap-j-'+code,n);render();if(!await send('join',{n,a})){localJoin=null;ls.set('ap-j-'+code,'');render();return}let t=0;const iv=setInterval(()=>{fetchState();if(me()||++t>20)clearInterval(iv)},600);return}
+ const act=f.dataset.form;if(act){const raw=$('ni').value,v=parseFloat(raw.replace(/,/g,'').replace(/[^0-9.\-]/g,''));if(!isFinite(v)){toast('Escribe un número');return}if(await send('ans',{v})){sent[key(act)]=v;$('ni').value='';lastHtml='';render();const n=$('ni');if(n)n.value=''}}});
 setInterval(()=>{document.querySelectorAll('[data-end]').forEach(el=>{const s=Math.max(0,Math.ceil((+el.dataset.end-Date.now())/1000));el.textContent=s;el.classList.toggle('low',s<=5)})},400);
 
-async function boot(){if(!code)return render();try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){$('app').innerHTML=waitCard('📶','Sin conexión','Revisa tus datos y recarga la página.');return}
+async function boot(){if(!code)return render();localJoin=ls.get('ap-j-'+code)||null;render();try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){$('app').innerHTML=waitCard('📶','Sin conexión','Revisa tus datos y recarga la página.');return}
  await fetchState();
  sb.channel('sala-'+code+'-'+pid.slice(0,6)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'ap_salas',filter:'code=eq.'+code},p=>apply(p.new&&p.new.state)).subscribe();
  setInterval(fetchState,3000);

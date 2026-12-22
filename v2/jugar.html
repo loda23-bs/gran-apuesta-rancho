@@ -3,34 +3,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Gran Apuesta del Rancho · Edición 2</title>
 <meta name="claude:search" content="Pantalla del jugador de un juego de fiesta estilo Kahoot: desde el celular te unes a la sala con tu nombre, votas al representante de tu equipo, apuestas fichas, contestas trivias, preguntas A-B-C-D, duelos 1 contra 1 y operas en una bolsa de valores simulada. Estilo mesa de casino verde con dorado.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b3d2b;--bg2:#08291d;--card:#11553c;--ink:#fdf8ec;--mut:#b9d3c4;--gold:#f6c435;--red:#ef4444;--blue:#3b82f6;--line:rgba(255,255,255,.14);--tc:#f6c435}
+:root{color-scheme:dark;--bg:#5a1220;--bg2:#2a0710;--card:#741a2c;--ink:#fff8ef;--mut:#f2cdd3;--gold:#ffcf3f;--red:#22c55e;--blue:#7dd3fc;--line:rgba(255,255,255,.14);--tc:#f6c435}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg2)}
-body{margin:0;background:radial-gradient(ellipse 140% 600px at 50% 0,#16704f,var(--bg) 55%,var(--bg2)) no-repeat,var(--bg2);color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
-h1,h2,h3,.disp{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+body{margin:0;background:radial-gradient(ellipse 140% 600px at 50% 0,#8a1d33,var(--bg) 55%,var(--bg2)) no-repeat,var(--bg2);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
 button,input,select{font:inherit;font-size:17px}
 button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;min-height:50px;background:#ffffff22;color:var(--ink);font-weight:700;width:100%}
 button:disabled{opacity:.35}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .big{background:var(--gold);color:#2a1d00;font-size:19px;font-weight:800;box-shadow:0 4px 0 #a07b0e}
 input,select{background:#00000045;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px;width:100%}
-input.num{font-family:Bungee;font-size:30px;text-align:center}
+input.num{font-family:'Lilita One';font-size:30px;text-align:center}
 .mut{color:var(--mut)}.small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:#062016f0;border-bottom:4px solid var(--tc);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:5;background:#1f050bf0;border-bottom:4px solid var(--tc);padding:10px 16px;display:flex;align-items:center;gap:10px}
 .top .me{font-weight:800;line-height:1.1}.top .me small{display:block;font-weight:400;color:var(--mut)}
-.top .ch{margin-left:auto;text-align:right;font-family:Bungee;font-size:22px;line-height:1}.top .ch small{display:block;font-family:Rubik;font-size:12px;color:var(--mut)}
+.top .ch{margin-left:auto;text-align:right;font-family:'Lilita One';font-size:22px;line-height:1}.top .ch small{display:block;font-family:Nunito;font-size:12px;color:var(--mut)}
 .chip{display:inline-block;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--gold) 31% 60%,#a07b0e 61%);border:2px dashed #fff8;flex:none}
 main{max-width:560px;margin:auto;padding:18px 16px 60px}
-.card{background:#0e4832;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card{background:#5e1424;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .hero{text-align:center;padding:24px 8px}.hero .e{font-size:64px;line-height:1}
 .title{color:var(--gold);font-size:28px}
 .q{font-size:21px;font-weight:800;line-height:1.25}
-.cd{font-family:Bungee;font-size:40px;text-align:center;color:var(--gold)}.cd.low{color:var(--red)}
+.cd{font-family:'Lilita One';font-size:40px;text-align:center;color:var(--gold)}.cd.low{color:var(--red)}
 .list{display:grid;gap:8px}
 .vbtn.on{background:var(--gold);color:#2a1d00}
 .opts{display:grid;gap:10px}
@@ -45,16 +45,16 @@ main{max-width:560px;margin:auto;padding:18px 16px 60px}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);min-height:40px}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;background:#0003;border-radius:14px;padding:10px 12px}
 .st .n{font-weight:800}.st .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
-.st .p{font-family:Bungee;font-size:20px;text-align:right}
+.st .p{font-family:'Lilita One';font-size:20px;text-align:right}
 .st .bt{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.st .bt button{min-height:42px;padding:6px;font-size:15px}
 .up{color:#4ade80}.dn{color:#f87171}
-.news{background:#fdf8ec;color:#1c1917;border-radius:14px;padding:14px;border-left:8px solid var(--gold)}.news b{font-family:Bungee;font-weight:400;font-size:19px;line-height:1.15;display:block}
+.news{background:#fdf8ec;color:#1c1917;border-radius:14px;padding:14px;border-left:8px solid var(--gold)}.news b{font-family:'Lilita One';font-weight:400;font-size:19px;line-height:1.15;display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#b91c1c;padding:10px 16px;border-radius:12px;z-index:9;font-weight:700}
-.win{font-family:Bungee;font-size:28px;color:var(--gold);text-align:center;margin:10px 0}
+.win{font-family:'Lilita One';font-size:28px;color:var(--gold);text-align:center;margin:10px 0}
 .pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.6);opacity:0}}
 </style>
 <div class="top" id="top"><span class="chip"></span><span class="me" id="me">La Gran Apuesta</span><span class="ch" id="ch"></span></div>
-<main id="app"><div class="hero"><div class="e">🎰</div><p>Conectando…</p></div></main>
+<main id="app"><div class="hero"><div class="e">🎄</div><p>Conectando…</p></div></main>
 <style>
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes flipIn{from{opacity:0;transform:perspective(500px) rotateX(-80deg)}to{opacity:1;transform:none}}
@@ -89,7 +89,7 @@ const fmt=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:2});
 const code=(new URLSearchParams(location.search).get('s')||'').replace(/\D/g,'');
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let pid=ls.get('ap-pid2');if(!pid){pid=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);ls.set('ap-pid2',pid)}
-let lastPk='',lastC=null,st=null,recv=0,sb=null,sent={},betUI={b:10,x2:false},myVote={},joining=false;
+let localJoin=null,lastPk='',lastC=null,st=null,recv=0,sb=null,sent={},betUI={b:10,x2:false},myVote={},joining=false;
 
 function toast(t){$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('toast').innerHTML='',2500)}
 async function send(tipo,data={}){if(!sb)return false;if(st&&st.g)data.r=st.g.id;try{const {error}=await sb.from('ap_acciones').insert({code,pid,tipo,data});if(error){toast('No se envió, intenta otra vez');return false}if(navigator.vibrate)navigator.vibrate(30);return true}catch(e){toast('Sin conexión, intenta otra vez');return false}}
@@ -104,16 +104,16 @@ const tl=()=>st.g&&st.g.tl!=null?`<div class="cd" data-end="${recv+st.g.tl*1000}
 const key=s=>st.g.id+':'+st.g.ph+':'+(s||'');
 const img=src=>src?`background-image:url(${src})`:'';
 
-function header(){const m=me(),t=myT();document.documentElement.style.setProperty('--tc',t===0?'#ef4444':t===1?'#3b82f6':'#f6c435');
+function header(){const m=me(),t=myT();document.documentElement.style.setProperty('--tc',t===0?'#22c55e':t===1?'#7dd3fc':'#ffcf3f');
  $('me').innerHTML=m?`${esc(m.n)}<small>${t==null?'Sin equipo todavía':esc(st.teams[t].name)}</small>`:'La Gran Apuesta';
  if(m&&lastC!=null&&m.c!==lastC){const c=$('ch');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}lastC=m?m.c:null;
  $('ch').innerHTML=m?`${m.c}<small>tus fichas${t!=null?` · equipo ${st.teams[t].chips}`:''}</small>`:''}
 
-function joinView(){return `<div class="hero"><div class="e">🎰</div><h1 class="title">La Gran Apuesta del Rancho</h1><p>Sala <b>${esc(code)}</b></p></div>
+function joinView(){return `<div class="hero"><div class="e">🎄</div><h1 class="title">La Gran Apuesta del Rancho</h1><p>Sala <b>${esc(code)}</b></p></div>
  <form class="card" id="jf"><label>Tu nombre<input id="jn" maxlength="24" autocomplete="nickname" placeholder="¿Cómo te dicen?" required value="${esc(ls.get('ap-name')||'')}"></label>
  <label style="display:block;margin-top:12px">¿Qué estudias o a qué te dedicas?<select id="ja">${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${ls.get('ap-area')===k?'selected':''}>${v[1]} ${v[0]}</option>`).join('')}</select></label>
  <p class="small mut">Sirve para los retos de especialista: si la pregunta es de tu área, tú no contestas, solo aconsejas.</p>
- <button class="big" ${joining?'disabled':''}>${joining?'Entrando…':'Entrar a la sala'}</button></form>`}
+ <button class="big">Entrar a la sala</button></form>`}
 
 const V={};
 function voteView(){const g=st.g,t=myT(),el=g.elig?g.elig[t]:[];const mine=myVote[g.id];
@@ -133,14 +133,14 @@ function prodCard(it){return `<div class="card"><div class="pimg" style="${img(i
 function waitCard(e,t,s){return `<div class="card hero"><div class="e">${e}</div><h2 class="title">${t}</h2>${s?`<p>${s}</p>`:''}</div>`}
 
 V.pj=()=>{const g=st.g,t=myT();if(g.ph==='vote')return prodCard(g.item)+voteView();if(g.ph==='bet')return prodCard(g.item)+betView();
- if(g.ph==='input'){if(isRep()&&!g.got[t])return prodCard(g.item)+numInput('¿Cuánto cuesta? (pesos)','pj','Precio');return prodCard(g.item)+waitCard(isRep()?'✅':'✍️',isRep()?'Precio enviado':esc(pn(g.reps[t]))+' está escribiendo el precio','Gana el equipo que quede más cerca.')}
+ if(g.ph==='input'){if(isRep()&&!g.got[t])return prodCard(g.item)+numInput('¿Cuánto cuesta? (pesos)','pj','Precio');return prodCard(g.item)+waitCard(isRep()?'✅':'✍️',isRep()?'Precio enviado':esc(pn(g.reps[t]))+' está escribiendo el precio','Gana el más cercano SIN PASARSE.')}
  if(g.ph==='ready')return prodCard(g.item)+waitCard('🥁','¡Mira la tele!','Ya se va a revelar el precio.');
  const w=g.out.w;return prodCard(g.item)+`<div class="card"><p>Precio de referencia</p><div class="win">$${fmt(g.price)}</div>${[0,1].map(i=>`<p>${esc(st.teams[i].name)}: <b>$${fmt(g.ans[i])}</b></p>`).join('')}<div class="win pop">${w<0?'Empate':w===t?'¡Ganó tu equipo! 🎉':'Ganó el otro equipo'}</div></div>`};
-V.tr=()=>{const g=st.g;if(g.ph==='show')return waitCard('🧠','Trivia · '+esc(g.q.c),'Prepárate: todos contestan. Los 3 más cercanos ganan 10, 6 y 3 fichas.');
+V.tr=()=>{const g=st.g;if(g.ph==='show')return waitCard('🧠','Trivia · '+esc(g.q.c),'Prepárate: todos contestan. Los 3 más cercanos ganan 12, 8 y 4 fichas.');
  if(g.ph==='q')return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+numInput('Tu respuesta'+(g.q.u?' ('+esc(g.q.u)+')':''),'tr','Número')+`<p class="small mut" style="text-align:center">Puedes corregir tu respuesta hasta que se acabe el tiempo.</p>`;
  const k=g.top.findIndex(x=>x.id===pid),mine=g.top[k];return `<div class="card"><p class="q">${esc(g.q.q)}</p><div class="win">${fmt(g.a)}</div><p>${esc(g.f)}</p></div><div class="card hero pop"><div class="e">${k===0?'🥇':k===1?'🥈':k===2?'🥉':k>=0?'🎯':'😶'}</div><h2 class="title">${k>=0?`Quedaste en el lugar ${k+1}`:'No contestaste'}</h2>${mine?`<p>Tu respuesta: ${fmt(mine.v)}${mine.pts?` · <b class="ok">+${mine.pts} fichas</b>`:''}</p>`:''}</div>`};
 function optsView(q,act,lockedK,reveal){const k=key(act);const my=sent[k];return `<div class="opts">${q.o.map((o,i)=>`<button class="opt o${i} ${reveal!=null?(i===reveal?'good':'dim'):my!=null&&my!==i?'dim':''}" data-act="${act}" data-v="${i}" ${my!=null||reveal!=null||lockedK!=null?'disabled':''}><span class="s">${'▲◆●■'[i]}</span>${esc(o)}</button>`).join('')}</div>`}
-V.es=()=>{const g=st.g;if(g.ph==='spin'||!g.q)return waitCard('🎡','¡Mira la ruleta en la tele!','Todos contestan A-B-C-D. Más rápido = más fichas.');
+V.es=()=>{const g=st.g;if(g.ph==='spin'||!g.q)return waitCard('🎡','¡Mira la ruleta en la tele!','Todos contestan A-B-C-D. Más rápido = más fichas. Fallar quita 2.');
  const spec=(g.spec||[]).includes(pid);
  if(g.ph==='q'){if(spec)return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+waitCard('🚫','Eres especialista','Esta pregunta es de tu área: no contestas. Aconseja en voz alta… o despista.');const s=sent[key('es')];return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+optsView(g.q,'es',null,null)+(s!=null?'<p class="ok" style="text-align:center">✔ Respuesta enviada</p>':'')}
  const s=sent[st.g.id+':q:es'],mine=(g.top||[]).find(x=>x.id===pid);return `<div class="card"><p class="q">${esc(g.q.q)}</p></div>`+optsView(g.q,'es',null,g.ck)+`<div class="card hero pop"><div class="e">${spec?'🚫':mine?'✅':'❌'}</div><h2 class="title">${spec?'Eras especialista':mine?`¡Correcto! +${mine.pts}`:s!=null?'Incorrecto':'No contestaste'}</h2><p>${esc(g.x)}</p></div>`};
@@ -162,17 +162,25 @@ V.su=()=>{const g=st.g,t=myT();if(g.ph==='vote')return waitCard('✉️','Subast
  if(g.ph==='ready')return waitCard('🥁','¡Mira la tele!','Ya se revelan las pujas.');
  return `<div class="card hero pop">${g.eff?`<div class="e">${g.eff.e}</div><h2 class="title">${esc(g.eff.t)}</h2><p>${esc(g.eff.d)}</p><p><b>${esc(g.msg||'')}</b></p><p>${g.win===t?'Se lo llevó tu equipo':'Se lo llevó el otro equipo'}</p>`:'<h2 class="title">Nadie pujó</h2>'}</div>`};
 
-function render(){if(!code){$('app').innerHTML='<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>';return}
- if(!st){return}header();const m=me();
- if(!m){$('app').innerHTML=joinView();return}
- if(m.t==null){$('app').innerHTML=waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.');return}
+let lastHtml='';
+const CDRE=/<div class="cd" data-end="(\d+)">\d+<\/div>/g;
+function paint(h,pk){const hn=h.replace(CDRE,'<CD>');if(hn===lastHtml){const m=[...h.matchAll(CDRE)];document.querySelectorAll('#app .cd[data-end]').forEach((el,i)=>{if(m[i])el.dataset.end=m[i][1]});return}const ap=$('app'),keep={};let fid=null,s0=null,s1=null;
+ ap.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{keep[el.id]=el.type==='checkbox'?el.checked:el.value});
+ const ae=document.activeElement;if(ae&&ae.id&&ap.contains(ae)){fid=ae.id;try{s0=ae.selectionStart;s1=ae.selectionEnd}catch(e){}}
+ ap.innerHTML=h;lastHtml=hn;
+ for(const[id,v] of Object.entries(keep)){const el=$(id);if(!el||el.type==='range')continue;if(el.type==='checkbox')el.checked=v;else if(v!==''||el.tagName==='SELECT')el.value=v}
+ if(fid&&$(fid)){const el=$(fid);el.focus({preventScroll:true});try{if(s0!=null)el.setSelectionRange(s0,s1)}catch(e){}}
+ if(pk!==lastPk){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk}}
+function render(){if(!code){paint('<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>','nocode');return}
+ const jw=n=>waitCard('🙌','¡Ya estás dentro, '+esc(n)+'!','Espera a que el anfitrión te mande a un equipo.');
+ if(!st){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}header();const m=me();
+ if(!m){paint(localJoin?jw(localJoin):joinView(),localJoin?'lobby':'join');return}
+ if(m.t==null){paint(waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.'),'lobby');return}
  const g=st.g;let h;
  if(st.scr==='end'){const ppl=Object.entries(st.players).filter(([,p])=>p.t!=null).sort((a,b)=>b[1].c-a[1].c),pos=ppl.findIndex(([id])=>id===pid)+1,w=st.teams[0].chips===st.teams[1].chips?-1:st.teams[0].chips>st.teams[1].chips?0:1;h=`<div class="card hero pop"><div class="e">${w===m.t?'👑':'🏆'}</div><h2 class="title">${w<0?'Empate':esc(st.teams[w].name)+' va ganando'}</h2><p>Tú vas en el lugar <b>${pos}</b> de ${ppl.length} con <b>${m.c}</b> fichas.</p></div>`}
  else if(!g||!V[g.k])h=waitCard('🎰','Tu equipo: '+esc(st.teams[m.t].name),'Esperando el siguiente juego… mira la tele.');
  else h=V[g.k]();
- const ae=document.activeElement,keep=ae&&ae.id==='ni'?ae.value:null;
- $('app').innerHTML=h;
- const pk=st.scr+':'+(g?g.id+g.ph:'')+':'+m.t;if(pk!==lastPk){const ap=$('app');ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk}if(keep!=null&&$('ni')){$('ni').value=keep;$('ni').focus()}}
+ paint(h,st.scr+':'+(g?g.id+g.ph:'')+':'+m.t)}
 
 const A={
  vote(v){myVote[st.g.id]=v;send('vote',{for:v});render()},
@@ -184,11 +192,11 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act]&&A[b.dataset.act](b.dataset.v)});
 document.addEventListener('input',e=>{if(e.target.id==='br'){betUI.b=+e.target.value;$('bv').textContent=betUI.b;const bb=document.querySelector('[data-act=bet]');if(bb)bb.textContent='Apostar '+betUI.b+' fichas'}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
- if(f.id==='jf'){const n=$('jn').value.trim(),a=$('ja').value;if(!n)return;ls.set('ap-name',n);ls.set('ap-area',a);joining=true;render();await send('join',{n,a});setTimeout(()=>{joining=false;fetchState()},2500);return}
- const act=f.dataset.form;if(act){const raw=$('ni').value,v=parseFloat(raw.replace(/,/g,'').replace(/[^0-9.\-]/g,''));if(!isFinite(v)){toast('Escribe un número');return}if(await send('ans',{v})){sent[key(act)]=v;$('ni').value='';render()}}});
+ if(f.id==='jf'){const n=$('jn').value.trim(),a=$('ja').value;if(!n){$('jn').focus();return}ls.set('ap-name',n);ls.set('ap-area',a);localJoin=n;ls.set('ap-j-'+code,n);render();if(!await send('join',{n,a})){localJoin=null;ls.set('ap-j-'+code,'');render();return}let t=0;const iv=setInterval(()=>{fetchState();if(me()||++t>20)clearInterval(iv)},600);return}
+ const act=f.dataset.form;if(act){const raw=$('ni').value,v=parseFloat(raw.replace(/,/g,'').replace(/[^0-9.\-]/g,''));if(!isFinite(v)){toast('Escribe un número');return}if(await send('ans',{v})){sent[key(act)]=v;$('ni').value='';lastHtml='';render();const n=$('ni');if(n)n.value=''}}});
 setInterval(()=>{document.querySelectorAll('[data-end]').forEach(el=>{const s=Math.max(0,Math.ceil((+el.dataset.end-Date.now())/1000));el.textContent=s;el.classList.toggle('low',s<=5)})},400);
 
-async function boot(){if(!code)return render();try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){$('app').innerHTML=waitCard('📶','Sin conexión','Revisa tus datos y recarga la página.');return}
+async function boot(){if(!code)return render();localJoin=ls.get('ap-j-'+code)||null;render();try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){$('app').innerHTML=waitCard('📶','Sin conexión','Revisa tus datos y recarga la página.');return}
  await fetchState();
  sb.channel('sala-'+code+'-'+pid.slice(0,6)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'ap_salas',filter:'code=eq.'+code},p=>apply(p.new&&p.new.state)).subscribe();
  setInterval(fetchState,3000);

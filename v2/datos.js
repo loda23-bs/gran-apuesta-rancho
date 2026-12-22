@@ -101,12 +101,13 @@ const NEWS=[
  {h:'Bajan las tasas de interés: pedir prestado sale más barato',fx:{CEMEX:5,MELI:4,DIS:3},x:'Con crédito barato la gente construye, compra y viaja más.'}];
 
 const ENV=[
- {id:'plus40',e:'💰',t:'+40 fichas',d:'El banco les regala 40 fichas.'},
- {id:'steal25',e:'🦹',t:'Roba 25',d:'Le quitan 25 fichas al otro equipo.'},
- {id:'x15',e:'🚀',t:'Fichas ×1.5',d:'Sus fichas crecen 50% (máximo +60).'},
- {id:'half',e:'💥',t:'Pierden la mitad',d:'Se les va la mitad de sus fichas (máximo 50).'},
- {id:'empty',e:'🕸️',t:'Sobre vacío',d:'No hay nada. Pagaron por aire.'},
- {id:'robin',e:'🏹',t:'Robin Hood',d:'El equipo con más fichas le da 20 al otro.'},
- {id:'x2back',e:'🃏',t:'Comodín de regreso',d:'Recuperan su comodín x2 (o +15 si no lo habían usado).'},
- {id:'bomb',e:'🧨',t:'Bomba',d:'Pierden 30 fichas.'},
- {id:'roul',e:'🎲',t:'Ruleta',d:'50% de ganar 50 fichas, 50% de perder 25.'}];
+ {id:'regalo',e:'🎁',t:'Regalo de Navidad',d:'El banco les regala 50 fichas.'},
+ {id:'carbon',e:'🪨',t:'Carbón',d:'Se portaron mal: pierden 20 fichas.'},
+ {id:'ninja',e:'🥷',t:'Robo ninja',d:'Le roban 35 fichas al otro equipo.'},
+ {id:'sabotaje',e:'💣',t:'Sabotaje',d:'El otro equipo pierde 25 fichas (nadie se las queda).'},
+ {id:'impuesto',e:'🧾',t:'Impuesto del SAT',d:'Los dos equipos pagan 15 fichas al banco.'},
+ {id:'dados',e:'🎲',t:'Tres dados',d:'Se tiran 3 dados: ganan la suma × 3 en fichas.'},
+ {id:'volado',e:'🪙',t:'Doble o nada',d:'Volado: si sale águila recuperan el doble de su puja; si sale sol, nada.'},
+ {id:'fiesta',e:'🎉',t:'Fiesta del equipo',d:'Cada integrante del equipo gana 5 fichas personales.'},
+ {id:'globo',e:'🎈',t:'Globo vacío',d:'Adentro solo había aire.'},
+ {id:'iguala',e:'⚖️',t:'Balanza',d:'Si van perdiendo, el otro equipo les da la mitad de la diferencia (máx. 40). Si van ganando, no pasa nada.'}];

@@ -427,7 +427,9 @@ let qrFor=null,lastPk='';
 function render(){$('score').innerHTML=score();$('room').textContent=S.code?'Sala '+S.code:'Sin sala';
  const v=(GAMESK[S.scr]?(S.g&&S.g.k===S.scr):V[S.scr])?V[S.scr]:V.lobby;
  if(!GAMESK[S.scr]&&!V[S.scr])S.scr='lobby';
+ const ap0=$('app'),keepV={},openD=[];let fid=null;ap0.querySelectorAll('input[id]').forEach(el=>keepV[el.id]=el.value);ap0.querySelectorAll('details').forEach((d,i)=>{if(d.open)openD.push(i)});if(document.activeElement&&document.activeElement.id&&ap0.contains(document.activeElement))fid=document.activeElement.id;
  $('app').innerHTML=v();
+ for(const[id,val] of Object.entries(keepV)){const el=$(id);if(el&&val!=='')el.value=val}ap0.querySelectorAll('details').forEach((d,i)=>{if(openD.includes(i))d.open=true});if(fid&&$(fid))$(fid).focus({preventScroll:true});
  const pk=S.scr+':'+(S.g&&GAMESK[S.scr]?S.g.id+S.g.ph:'');if(pk!==lastPk){const ap=$('app');ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');lastPk=pk;if(lastPk&&!RM)SFX.tick()}
  const q=$('qr');if(q&&S.code&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:link(),width:320,height:320,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.textContent=link()}}
  const now=S.teams.map(t=>t.chips);if(lastChips)now.forEach((c,i)=>{const d=c-lastChips[i];if(d){const el=$('tm'+i);el.classList.add('bump');const f=document.createElement('span');f.className='fl';f.textContent=(d>0?'+':'')+d;f.style.color=d>0?'#bbf7d0':'#fecaca';el.appendChild(f)}});lastChips=now;
@@ -481,7 +483,7 @@ async function boot(){S=load()||fresh();seen=new Set(S.done||[]);lastChips=S.tea
  try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
  if(!sb){$('app').insertAdjacentHTML('afterbegin','<div class="ban">No se pudo cargar la conexión. Revisa el internet o usa respaldo.html</div>');return}
  if(!S.code){await createRoom()}
- listen();await poll();setInterval(poll,2500);render();publish()}
+ listen();await poll();setInterval(poll,1200);render();publish()}
 boot();
 }
 </script>
