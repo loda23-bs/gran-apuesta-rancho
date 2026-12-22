@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Gran Apuesta del Rancho · Jugador</title>
+<meta name="claude:search" content="Pantalla del jugador de un juego de fiesta estilo Kahoot: desde el celular te unes a la sala con tu nombre, votas al representante de tu equipo, apuestas fichas, contestas trivias, preguntas A-B-C-D, duelos 1 contra 1 y operas en una bolsa de valores simulada. Estilo mesa de casino verde con dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b3d2b;--bg2:#08291d;--card:#11553c;--ink:#fdf8ec;--mut:#b9d3c4;--gold:#f6c435;--red:#ef4444;--blue:#3b82f6;--line:rgba(255,255,255,.14);--tc:#f6c435}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:radial-gradient(ellipse 140% 600px at 50% 0,#16704f,var(--bg) 55%,var(--bg2)) no-repeat,var(--bg2);color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
+h1,h2,h3,.disp{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+button,input,select{font:inherit;font-size:17px}
+button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;min-height:50px;background:#ffffff22;color:var(--ink);font-weight:700;width:100%}
+button:disabled{opacity:.35}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.big{background:var(--gold);color:#2a1d00;font-size:19px;font-weight:800;box-shadow:0 4px 0 #a07b0e}
+input,select{background:#00000045;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px;width:100%}
+input.num{font-family:Bungee;font-size:30px;text-align:center}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:#062016f0;border-bottom:4px solid var(--tc);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top .me{font-weight:800;line-height:1.1}.top .me small{display:block;font-weight:400;color:var(--mut)}
+.top .ch{margin-left:auto;text-align:right;font-family:Bungee;font-size:22px;line-height:1}.top .ch small{display:block;font-family:Rubik;font-size:12px;color:var(--mut)}
+.chip{display:inline-block;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--gold) 31% 60%,#a07b0e 61%);border:2px dashed #fff8;flex:none}
+main{max-width:560px;margin:auto;padding:18px 16px 60px}
+.card{background:#0e4832;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{text-align:center;padding:24px 8px}.hero .e{font-size:64px;line-height:1}
+.title{color:var(--gold);font-size:28px}
+.q{font-size:21px;font-weight:800;line-height:1.25}
+.cd{font-family:Bungee;font-size:40px;text-align:center;color:var(--gold)}.cd.low{color:var(--red)}
+.list{display:grid;gap:8px}
+.vbtn.on{background:var(--gold);color:#2a1d00}
+.opts{display:grid;gap:10px}
+.opt{min-height:70px;font-size:19px;text-align:left;display:flex;gap:12px;align-items:center;color:#fff}
+.o0{background:#dc2626}.o1{background:#2563eb}.o2{background:#ca8a04}.o3{background:#16a34a}
+.opt .s{font-size:26px}
+.opt.dim{opacity:.3}.opt.good{outline:4px solid #fff}
+.ok{color:#4ade80;font-weight:800}
+.pimg{aspect-ratio:4/3;border-radius:16px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-size:80px;margin-bottom:10px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.quick button{min-height:44px;padding:6px}
+.x2{border:2px dashed var(--gold);margin:6px 0}.x2.on{background:var(--gold);color:#2a1d00}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);min-height:40px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;background:#0003;border-radius:14px;padding:10px 12px}
+.st .n{font-weight:800}.st .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.st .p{font-family:Bungee;font-size:20px;text-align:right}
+.st .bt{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.st .bt button{min-height:42px;padding:6px;font-size:15px}
+.up{color:#4ade80}.dn{color:#f87171}
+.news{background:#fdf8ec;color:#1c1917;border-radius:14px;padding:14px;border-left:8px solid var(--gold)}.news b{font-family:Bungee;font-weight:400;font-size:19px;line-height:1.15;display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#b91c1c;padding:10px 16px;border-radius:12px;z-index:9;font-weight:700}
+.win{font-family:Bungee;font-size:28px;color:var(--gold);text-align:center;margin:10px 0}
+.pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.6);opacity:0}}
+</style>
+<div class="top" id="top"><span class="chip"></span><span class="me" id="me">La Gran Apuesta</span><span class="ch" id="ch"></span></div>
+<main id="app"><div class="hero"><div class="e">🎰</div><p>Conectando…</p></div></main>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB_URL='https://qeymuxjahpwjtappwier.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFleW11eGphaHB3anRhcHB3aWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDU3NzMsImV4cCI6MjExMjUyMTc3M30.YETC1zGDGDSQIWIVYU4G8iB3LOOR9Hmpu20_2XL6kTw';
+const AREAS={general:['Otra cosa / nada en especial','🧠'],mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica o programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊']};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:2});
+const code=(new URLSearchParams(location.search).get('s')||'').replace(/\D/g,'');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let pid=ls.get('ap-pid');if(!pid){pid=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);ls.set('ap-pid',pid)}
+let st=null,recv=0,sb=null,sent={},betUI={b:10,x2:false},myVote={},joining=false;
+
+function toast(t){$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('toast').innerHTML='',2500)}
+async function send(tipo,data={}){if(!sb)return false;if(st&&st.g)data.r=st.g.id;try{const {error}=await sb.from('ap_acciones').insert({code,pid,tipo,data});if(error){toast('No se envió, intenta otra vez');return false}if(navigator.vibrate)navigator.vibrate(30);return true}catch(e){toast('Sin conexión, intenta otra vez');return false}}
+function apply(state){if(!state||!state.teams)return;if(st&&state.seq<st.seq)return;const ng=state.g&&(!st||!st.g||st.g.id!==state.g.id||st.g.ph!==state.g.ph);st=state;recv=Date.now();if(ng){window.scrollTo(0,0);if(navigator.vibrate)navigator.vibrate([40,40,40])}render()}
+async function fetchState(){try{const {data,error}=await sb.from('ap_salas').select('state').eq('code',code).maybeSingle();if(error)return;if(!data){$('app').innerHTML=`<div class="hero"><div class="e">🤔</div><h2 class="title">No encontré la sala ${esc(code)}</h2><p>Vuelve a escanear el QR de la tele.</p></div>`;return}apply(data.state)}catch(e){}}
+
+const me=()=>st&&st.players[pid];
+const myT=()=>me()?me().t:null;
+const pn=id=>st.players[id]?st.players[id].n:'—';
+const isRep=()=>st.g&&st.g.reps&&st.g.reps[myT()]===pid;
+const tl=()=>st.g&&st.g.tl!=null?`<div class="cd" data-end="${recv+st.g.tl*1000}">${st.g.tl}</div>`:'';
+const key=s=>st.g.id+':'+st.g.ph+':'+(s||'');
+const img=src=>src?`background-image:url(${src})`:'';
+
+function header(){const m=me(),t=myT();document.documentElement.style.setProperty('--tc',t===0?'#ef4444':t===1?'#3b82f6':'#f6c435');
+ $('me').innerHTML=m?`${esc(m.n)}<small>${t==null?'Sin equipo todavía':esc(st.teams[t].name)}</small>`:'La Gran Apuesta';
+ $('ch').innerHTML=m?`${m.c}<small>tus fichas${t!=null?` · equipo ${st.teams[t].chips}`:''}</small>`:''}
+
+function joinView(){return `<div class="hero"><div class="e">🎰</div><h1 class="title">La Gran Apuesta del Rancho</h1><p>Sala <b>${esc(code)}</b></p></div>
+ <form class="card" id="jf"><label>Tu nombre<input id="jn" maxlength="24" autocomplete="nickname" placeholder="¿Cómo te dicen?" required value="${esc(ls.get('ap-name')||'')}"></label>
+ <label style="display:block;margin-top:12px">¿Qué estudias o a qué te dedicas?<select id="ja">${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${ls.get('ap-area')===k?'selected':''}>${v[1]} ${v[0]}</option>`).join('')}</select></label>
+ <p class="small mut">Sirve para los retos de especialista: si la pregunta es de tu área, tú no contestas, solo aconsejas.</p>
+ <button class="big" ${joining?'disabled':''}>${joining?'Entrando…':'Entrar a la sala'}</button></form>`}
+
+const V={};
+function voteView(){const g=st.g,t=myT(),el=g.elig?g.elig[t]:[];const mine=myVote[g.id];
+ return `<div class="card"><h2 class="title">🗳️ Voten</h2><p>¿Quién representa a tu equipo en esta ronda?</p>${tl()}<div class="list">${el.map(id=>`<button class="vbtn ${mine===id?'on':''}" data-act="vote" data-v="${id}">${esc(pn(id))}${id===pid?' (tú)':''}</button>`).join('')||'<p class="mut">Esperando…</p>'}</div>${mine?'<p class="ok">✔ Voto enviado. Puedes cambiarlo antes de que cierre.</p>':''}<p class="small mut">Solo aparecen los que aún no han jugado.</p></div>`}
+function betView(){const g=st.g,t=myT();
+ if(!isRep())return `<div class="card hero"><div class="e">🎤</div><h2 class="title">${esc(pn(g.reps[t]))} representa a tu equipo</h2><p>Está decidiendo cuántas fichas apostar. ¡Díganle en voz alta!</p></div>`;
+ if(g.got&&g.got[t])return `<div class="card hero"><div class="e">✅</div><h2 class="title">Apuesta enviada</h2><p>Esperando al otro equipo…</p></div>`;
+ const mx=g.max[t];betUI.b=Math.min(betUI.b,mx);const x2ok=!st.teams[t].x2;
+ return `<div class="card"><h2 class="title">🎤 ¡Te eligieron!</h2><p>Decide cuántas fichas del equipo apuestan (tienen ${st.teams[t].chips}).</p>
+ <div class="disp" style="font-size:44px;text-align:center;color:var(--gold)" id="bv">${betUI.b}</div>
+ <input type="range" min="1" max="${mx}" value="${betUI.b}" id="br" aria-label="Apuesta">
+ <div class="quick">${[5,10,25].filter(v=>v<mx).map(v=>`<button data-act="setb" data-v="${v}">${v}</button>`).join('')}<button data-act="setb" data-v="${mx}">Todo</button></div>
+ ${x2ok?`<button class="x2 ${betUI.x2?'on':''}" data-act="x2">${betUI.x2?'Comodín x2 ACTIVADO':'Usar comodín x2 (una vez en todo el juego)'}</button>`:'<p class="small mut">Su comodín x2 ya se usó.</p>'}
+ <button class="big" data-act="bet">Apostar ${betUI.b} fichas</button></div>`}
+function numInput(label,act,ph){const k=key(act);return `<form class="card" data-form="${act}"><p class="q">${label}</p><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="${ph}" aria-label="${label}"><button class="big" style="margin-top:10px">Enviar</button>${sent[k]!=null?`<p class="ok">✔ Enviado: ${fmt(sent[k])}</p>`:''}</form>`}
+function prodCard(it){return `<div class="card"><div class="pimg" style="${img(it.img)}">${it.img?'':it.e}</div><h2 style="font-size:22px">${esc(it.n)}</h2><p>${esc(it.d)}</p></div>`}
+function waitCard(e,t,s){return `<div class="card hero"><div class="e">${e}</div><h2 class="title">${t}</h2>${s?`<p>${s}</p>`:''}</div>`}
+
+V.pj=()=>{const g=st.g,t=myT();if(g.ph==='vote')return prodCard(g.item)+voteView();if(g.ph==='bet')return prodCard(g.item)+betView();
+ if(g.ph==='input'){if(isRep()&&!g.got[t])return prodCard(g.item)+numInput('¿Cuánto cuesta? (pesos)','pj','Precio');return prodCard(g.item)+waitCard(isRep()?'✅':'✍️',isRep()?'Precio enviado':esc(pn(g.reps[t]))+' está escribiendo el precio','Gana el equipo que quede más cerca.')}
+ if(g.ph==='ready')return prodCard(g.item)+waitCard('🥁','¡Mira la tele!','Ya se va a revelar el precio.');
+ const w=g.out.w;return prodCard(g.item)+`<div class="card"><p>Precio de referencia</p><div class="win">$${fmt(g.price)}</div>${[0,1].map(i=>`<p>${esc(st.teams[i].name)}: <b>$${fmt(g.ans[i])}</b></p>`).join('')}<div class="win pop">${w<0?'Empate':w===t?'¡Ganó tu equipo! 🎉':'Ganó el otro equipo'}</div></div>`};
+V.tr=()=>{const g=st.g;if(g.ph==='show')return waitCard('🧠','Trivia · '+esc(g.q.c),'Prepárate: todos contestan. Los 3 más cercanos ganan 10, 6 y 3 fichas.');
+ if(g.ph==='q')return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+numInput('Tu respuesta'+(g.q.u?' ('+esc(g.q.u)+')':''),'tr','Número')+`<p class="small mut" style="text-align:center">Puedes corregir tu respuesta hasta que se acabe el tiempo.</p>`;
+ const k=g.top.findIndex(x=>x.id===pid),mine=g.top[k];return `<div class="card"><p class="q">${esc(g.q.q)}</p><div class="win">${fmt(g.a)}</div><p>${esc(g.f)}</p></div><div class="card hero pop"><div class="e">${k===0?'🥇':k===1?'🥈':k===2?'🥉':k>=0?'🎯':'😶'}</div><h2 class="title">${k>=0?`Quedaste en el lugar ${k+1}`:'No contestaste'}</h2>${mine?`<p>Tu respuesta: ${fmt(mine.v)}${mine.pts?` · <b class="ok">+${mine.pts} fichas</b>`:''}</p>`:''}</div>`};
+function optsView(q,act,lockedK,reveal){const k=key(act);const my=sent[k];return `<div class="opts">${q.o.map((o,i)=>`<button class="opt o${i} ${reveal!=null?(i===reveal?'good':'dim'):my!=null&&my!==i?'dim':''}" data-act="${act}" data-v="${i}" ${my!=null||reveal!=null||lockedK!=null?'disabled':''}><span class="s">${'▲◆●■'[i]}</span>${esc(o)}</button>`).join('')}</div>`}
+V.es=()=>{const g=st.g;if(g.ph==='spin'||!g.q)return waitCard('🎡','¡Mira la ruleta en la tele!','Todos contestan A-B-C-D. Más rápido = más fichas.');
+ const spec=(g.spec||[]).includes(pid);
+ if(g.ph==='q'){if(spec)return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+waitCard('🚫','Eres especialista','Esta pregunta es de tu área: no contestas. Aconseja en voz alta… o despista.');const s=sent[key('es')];return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+optsView(g.q,'es',null,null)+(s!=null?'<p class="ok" style="text-align:center">✔ Respuesta enviada</p>':'')}
+ const s=sent[st.g.id+':q:es'],mine=(g.top||[]).find(x=>x.id===pid);return `<div class="card"><p class="q">${esc(g.q.q)}</p></div>`+optsView(g.q,'es',null,g.ck)+`<div class="card hero pop"><div class="e">${spec?'🚫':mine?'✅':'❌'}</div><h2 class="title">${spec?'Eras especialista':mine?`¡Correcto! +${mine.pts}`:s!=null?'Incorrecto':'No contestaste'}</h2><p>${esc(g.x)}</p></div>`};
+V.du=()=>{const g=st.g;if(!g.pair)return waitCard('⚔️','Duelo 1 vs 1','El anfitrión está sorteando la pareja. ¿Te tocará?');
+ const inP=g.pair.includes(pid),rival=g.pair.find(x=>x!==pid),vs=`${esc(pn(g.pair[0]))} vs ${esc(pn(g.pair[1]))}`;
+ if(g.ph==='ready')return inP?waitCard('⚔️','¡Te toca contra '+esc(pn(rival))+'!','Ponte listo: el primero que acierte gana. Si fallas, quedas fuera.'):waitCard('👀','Duelo: '+vs,'Échale porras a tu equipo.');
+ if(g.ph==='q'){if(!inP)return waitCard('👀','Duelo: '+vs,'¡Mira la tele!');const locked=g.lock&&g.lock[pid]!=null;return `<div class="card"><p class="q">${esc(g.q.q)}</p>${tl()}</div>`+optsView(g.q,'du',locked?g.lock[pid]:null,null)+(locked?'<p class="ok" style="text-align:center;color:#f87171">❌ Fallaste. Espera al rival.</p>':'')}
+ return `<div class="card"><p class="q">${esc(g.q.q)}</p></div>`+optsView(g.q,'du',null,g.ck)+`<div class="win pop">${g.win?(g.win===pid?'¡Ganaste el duelo! 🎉':esc(pn(g.win))+' gana el duelo'):'Empate'}</div>`};
+V.bo=()=>{const g=st.g,t=myT();if(g.ph==='vote')return waitCard('📈','Bolsa del rancho','Voten a su corredor: el que compra y vende por el equipo.')+voteView();if(g.ph==='bet')return betView();
+ const p=g.port[t],val=p.cash+g.st.reduce((s,k)=>s+(p.h[k.t]||0)*g.px[k.t],0);
+ const sum=`<div class="card"><p>Portafolio de tu equipo: <b class="disp" style="color:var(--gold);font-size:24px">$${fmt(Math.round(val))}</b></p><p class="small">Efectivo $${fmt(p.cash)} · ${g.st.filter(s=>p.h[s.t]).map(s=>s.e+' '+p.h[s.t]).join(' · ')||'sin acciones'}</p></div>`;
+ if(g.ph==='end')return sum+`<div class="win pop">${g.out.w<0?'Empate':g.out.w===t?'¡Ganó tu equipo! 🎉':'Ganó el otro equipo'}</div>`;
+ const news=`<div class="news"><span class="small">${g.ph==='react'?'LO QUE PASÓ':'NOTICIA '+(g.r+1)+' DE '+g.N}</span><b>${esc(g.news)}</b>${g.x?`<p style="margin:6px 0 0">${esc(g.x)}</p>`:''}</div>`;
+ const corr=isRep()&&g.ph==='trade';
+ return news+sum+(corr?'<p class="ok">Eres el corredor: compra o vende antes de que cierre el mercado.</p>':`<p class="small mut">Corredor de tu equipo: <b>${esc(pn(g.reps[t]))}</b>. Díganle qué hacer.</p>`)+`<div class="list">${g.st.map(s=>{const ch=g.ph==='react'?g.ch[s.t]:null,own=p.h[s.t]||0;return `<div class="st"><div class="n">${s.e} ${s.n}<small>${s.t} · tienen ${own}</small></div><div><div class="p">$${fmt(g.px[s.t])}</div>${ch!=null?`<div class="small ${ch>=0?'up':'dn'}" style="text-align:right">${ch>=0?'▲':'▼'} ${fmt(Math.abs(ch))}%</div>`:''}</div>${corr?`<div class="bt"><button data-act="tr" data-v="${s.t}:buy:1">+1</button><button data-act="tr" data-v="${s.t}:buy:5">+5</button><button data-act="tr" data-v="${s.t}:sell:1" ${own?'':'disabled'}>−1</button><button data-act="tr" data-v="${s.t}:sell:all" ${own?'':'disabled'}>Vender</button></div>`:''}</div>`}).join('')}</div>`};
+V.su=()=>{const g=st.g,t=myT();if(g.ph==='vote')return waitCard('✉️','Subasta de sobres','Voten a quien va a pujar por su equipo.')+voteView();
+ if(g.ph==='pick')return waitCard('✉️','El anfitrión está eligiendo un sobre','Puja: '+esc(pn(g.reps[t])));
+ if(g.ph==='input'){if(isRep()&&!g.got[t])return numInput(`Sobre #${g.cur+1}: ¿cuántas fichas ofrecen? (tienen ${st.teams[t].chips})`,'su','Fichas (0 = no pujar)');return waitCard(isRep()?'✅':'🤫',isRep()?'Puja enviada':esc(pn(g.reps[t]))+' está pujando','El que ofrece más paga y abre el sobre.')}
+ if(g.ph==='ready')return waitCard('🥁','¡Mira la tele!','Ya se revelan las pujas.');
+ return `<div class="card hero pop">${g.eff?`<div class="e">${g.eff.e}</div><h2 class="title">${esc(g.eff.t)}</h2><p>${esc(g.eff.d)}</p><p><b>${esc(g.msg||'')}</b></p><p>${g.win===t?'Se lo llevó tu equipo':'Se lo llevó el otro equipo'}</p>`:'<h2 class="title">Nadie pujó</h2>'}</div>`};
+
+function render(){if(!code){$('app').innerHTML='<div class="hero"><div class="e">📷</div><h2 class="title">Escanea el QR de la tele</h2><p>Este link no trae el número de sala.</p></div>';return}
+ if(!st){return}header();const m=me();
+ if(!m){$('app').innerHTML=joinView();return}
+ if(m.t==null){$('app').innerHTML=waitCard('🙌','¡Ya estás dentro, '+esc(m.n)+'!','Espera a que el anfitrión te mande a un equipo.');return}
+ const g=st.g;let h;
+ if(st.scr==='end'){const ppl=Object.entries(st.players).filter(([,p])=>p.t!=null).sort((a,b)=>b[1].c-a[1].c),pos=ppl.findIndex(([id])=>id===pid)+1,w=st.teams[0].chips===st.teams[1].chips?-1:st.teams[0].chips>st.teams[1].chips?0:1;h=`<div class="card hero pop"><div class="e">${w===m.t?'👑':'🏆'}</div><h2 class="title">${w<0?'Empate':esc(st.teams[w].name)+' va ganando'}</h2><p>Tú vas en el lugar <b>${pos}</b> de ${ppl.length} con <b>${m.c}</b> fichas.</p></div>`}
+ else if(!g||!V[g.k])h=waitCard('🎰','Tu equipo: '+esc(st.teams[m.t].name),'Esperando el siguiente juego… mira la tele.');
+ else h=V[g.k]();
+ const ae=document.activeElement,keep=ae&&ae.id==='ni'?ae.value:null;
+ $('app').innerHTML=h;if(keep!=null&&$('ni')){$('ni').value=keep;$('ni').focus()}}
+
+const A={
+ vote(v){myVote[st.g.id]=v;send('vote',{for:v});render()},
+ setb(v){betUI.b=+v;render()},x2(){betUI.x2=!betUI.x2;render()},
+ async bet(){if(await send('bet',{b:betUI.b,x2:betUI.x2})){betUI={b:10,x2:false}}},
+ async es(v){const k=key('es');if(sent[k]!=null)return;sent[k]=+v;render();if(!await send('ans',{v:+v})){delete sent[k];render()}},
+ async du(v){const k=key('du');if(sent[k]!=null)return;sent[k]=+v;render();if(!await send('ans',{v:+v})){delete sent[k];render()}},
+ tr(v){const[t,s,q]=v.split(':');send('trade',{t,s,q})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act]&&A[b.dataset.act](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id==='br'){betUI.b=+e.target.value;$('bv').textContent=betUI.b;const bb=document.querySelector('[data-act=bet]');if(bb)bb.textContent='Apostar '+betUI.b+' fichas'}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='jf'){const n=$('jn').value.trim(),a=$('ja').value;if(!n)return;ls.set('ap-name',n);ls.set('ap-area',a);joining=true;render();await send('join',{n,a});setTimeout(()=>{joining=false;fetchState()},2500);return}
+ const act=f.dataset.form;if(act){const raw=$('ni').value,v=parseFloat(raw.replace(/,/g,'').replace(/[^0-9.\-]/g,''));if(!isFinite(v)){toast('Escribe un número');return}if(await send('ans',{v})){sent[key(act)]=v;$('ni').value='';render()}}});
+setInterval(()=>{document.querySelectorAll('[data-end]').forEach(el=>{const s=Math.max(0,Math.ceil((+el.dataset.end-Date.now())/1000));el.textContent=s;el.classList.toggle('low',s<=5)})},400);
+
+async function boot(){if(!code)return render();try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){$('app').innerHTML=waitCard('📶','Sin conexión','Revisa tus datos y recarga la página.');return}
+ await fetchState();
+ sb.channel('sala-'+code+'-'+pid.slice(0,6)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'ap_salas',filter:'code=eq.'+code},p=>apply(p.new&&p.new.state)).subscribe();
+ setInterval(fetchState,3000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchState()})}
+boot();
+}
+</script>
+</body></html>

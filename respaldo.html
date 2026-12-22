@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Gran Apuesta del Rancho</title>
+<meta name="claude:search" content="Juego de fiesta por equipos e individual con fichas y apuestas: Precio justo con productos reales, bolsa de valores simulada con empresas conocidas, trivia numérica 1 contra 1, retos de especialistas y subasta de sobres misteriosos. Dos equipos, rojo y azul, apuestan fichas de equipo y fichas personales desde una sola pantalla. Estilo casino y concurso de televisión, con marcador, podio y ranking individual.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b3d2b;--bg2:#08291d;--card:#11553c;--card2:#0e4832;--ink:#fdf8ec;--mut:#b9d3c4;--gold:#f6c435;--red:#ef4444;--blue:#3b82f6;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#16704f,var(--bg) 50%,var(--bg2)) no-repeat,var(--bg2);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;min-height:44px;background:#ffffff1f;color:var(--ink);font-weight:600}
+button:hover{background:#ffffff33}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}
+.big{background:var(--gold);color:#2a1d00;font-size:18px;padding:14px 22px;font-weight:800;box-shadow:0 4px 0 #a07b0e}
+.big:hover{background:#ffd75a}
+input,select{background:#00000040;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:20;background:#062016ee;backdrop-filter:blur(6px);border-bottom:2px solid var(--gold)}
+.hb{max-width:1240px;margin:auto;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-family:Bungee,sans-serif;color:var(--gold);font-size:18px;flex:1 1 160px;cursor:pointer;background:none;padding:0;text-align:left;min-height:0}
+.sc{display:flex;gap:8px;flex:3 1 380px}
+.tm{flex:1;display:flex;align-items:center;gap:10px;border-radius:14px;padding:6px 12px;position:relative}
+.tm.t0{background:linear-gradient(90deg,#b91c1c,#ef4444)}.tm.t1{background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+.tm b{font-family:Bungee,sans-serif;font-size:26px;margin-left:auto}
+.tm .nm{font-weight:800;font-size:14px;line-height:1.1}
+@media(max-width:600px){.tm .nm .small{display:none}.tm b{font-size:22px}.logo{font-size:15px}}
+.chip{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--gold) 31% 60%,#a07b0e 61%);border:2px dashed #fff8;flex:none}
+.fl{position:absolute;right:12px;top:-6px;font-family:Bungee;font-size:22px;animation:fl 1.4s forwards;pointer-events:none}
+@keyframes fl{to{transform:translateY(-34px);opacity:0}}
+.bump b{animation:bp .5s}@keyframes bp{50%{transform:scale(1.35)}}
+.tools{display:flex;gap:6px}
+.tools button{padding:8px 10px;font-size:14px}
+</style>
+<header><div class="hb"><button class="logo" data-act="go" data-v="home">La Gran Apuesta del Rancho</button><div class="sc" id="score"></div><div class="tools"><button data-act="undo" title="Deshacer la última jugada">Deshacer</button><button data-act="go" data-v="end">Podio</button></div></div></header>
+<style>
+main{max-width:1240px;margin:auto;padding:20px 16px 120px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,6vw,56px);color:var(--gold);text-shadow:0 4px 0 #0005}
+.hero p{font-size:18px;max-width:60ch}
+.table{aspect-ratio:1.5;border-radius:50% / 45%;background:radial-gradient(ellipse,#1a8a5f,#0d5a3c 70%);border:14px solid #5b3a1e;box-shadow:inset 0 0 40px #0008,0 10px 30px #0008;position:relative;overflow:hidden}
+.table i{position:absolute;font-style:normal;font-size:clamp(28px,5vw,46px);filter:drop-shadow(0 4px 2px #0006)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.table{max-width:420px;width:100%;margin:auto}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:0;font-weight:400}
+.gc:hover{background:#166a4b;transform:translateY(-2px)}
+.gc .ic{font-size:40px;line-height:1}
+.gc h3{font-size:20px;color:var(--gold);margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:#0005;margin-right:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ttl h2{font-size:clamp(26px,4vw,40px);color:var(--gold);margin:0}
+.step{font-size:13px;font-weight:800;background:#0006;padding:4px 10px;border-radius:99px}
+</style>
+<main id="app"></main>
+<style>
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bet{border-radius:16px;padding:14px;border:3px solid}
+.bet.t0{border-color:var(--red);background:#ef44441c}.bet.t1{border-color:var(--blue);background:#3b82f61c}
+.bet h3{font-size:20px;margin-bottom:6px}
+.bet label{display:block;font-weight:600}
+input[type=range]{padding:0;accent-color:var(--gold);border:0;background:none}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.quick button{padding:6px 10px;min-height:38px;font-size:14px}
+.x2{border:2px dashed var(--gold)}.x2.on{background:var(--gold);color:#2a1d00}
+.reps{display:flex;flex-wrap:wrap;gap:6px}
+.rep{padding:6px 10px;min-height:40px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.rep small{font-size:11px;opacity:.75;font-weight:400}
+.rep.on{background:var(--gold);color:#2a1d00}.rep.new{box-shadow:inset 0 0 0 2px #ffffff55}
+.lbl{font-weight:800;margin:10px 0 4px}
+.sec{max-width:520px;margin:20px auto;text-align:center;border-radius:20px;padding:22px;border:4px solid}
+.sec.t0{border-color:var(--red);background:#ef444426}.sec.t1{border-color:var(--blue);background:#3b82f626}
+.sec input{font-size:28px;text-align:center;margin:12px 0;font-family:Bungee}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.prod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.prod .em{font-size:clamp(70px,14vw,130px);line-height:1;background:#0004;border-radius:24px;padding:16px}
+.prod h3{font-size:clamp(22px,3.5vw,32px)}
+.brand{color:var(--gold);font-weight:800}
+.money{font-family:Bungee;font-size:clamp(40px,9vw,80px);color:var(--gold);text-shadow:0 4px 0 #0006}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.rc{border-radius:16px;padding:14px;border:3px solid transparent;background:#0003}
+.rc.t0{border-color:var(--red)}.rc.t1{border-color:var(--blue)}
+.rc.win{box-shadow:0 0 0 4px var(--gold),0 0 30px #f6c43588}
+.rc .v{font-family:Bungee;font-size:28px}
+.banner{font-family:Bungee;font-size:clamp(24px,5vw,42px);text-align:center;color:var(--gold);margin:14px 0;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}}
+.line{position:relative;height:90px;margin:30px 10px 10px;border-top:4px solid #fff6}
+.mk{position:absolute;top:-14px;transform:translateX(-50%);text-align:center;font-weight:800;font-size:13px;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.mk::before{content:"";display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 4px;border:3px solid #fff}
+.mk.r::before{background:var(--red)}.mk.b::before{background:var(--blue)}.mk.g::before{background:var(--gold);width:28px;height:28px}
+.mk.b{top:28px}
+</style>
+<style>
+.wheel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ar{border-radius:14px;padding:14px;background:#0004;text-align:center;font-weight:800;border:2px solid transparent;transition:transform .1s}
+.ar .e{font-size:34px;display:block}
+.ar.hi{background:var(--gold);color:#2a1d00;transform:scale(1.06)}
+.ar.done{opacity:.35}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.opt{text-align:left;padding:14px;font-size:17px;background:#ffffff1a;border:2px solid var(--line)}
+.opt.ok{background:#16a34a;border-color:#4ade80}.opt.bad{background:#b91c1c;border-color:#f87171}
+.q{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.25}
+.ban{background:#b91c1c44;border:1px dashed #f87171;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0}
+.mkt{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:center;background:#0003;border-radius:14px;padding:10px 12px}
+.st .n{font-weight:800}.st .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.st .p{font-family:Bungee;font-size:20px}
+.up{color:#4ade80}.dn{color:#f87171}
+.st .bt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.st .bt button{padding:6px 9px;min-height:40px;font-size:14px}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr) auto}.st .bt{grid-column:1/-1;justify-content:flex-start}}
+.news{background:#fdf8ec;color:#1c1917;border-radius:16px;padding:18px;border-left:10px solid var(--gold)}
+.news .hd{font-family:Bungee;font-size:clamp(20px,3.5vw,30px);line-height:1.15}
+.news .sub{font-size:13px;font-weight:800;color:#78350f;margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1}
+.tabs .t0.on{background:var(--red)}.tabs .t1.on{background:var(--blue)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.gl div{background:#0003;border-radius:12px;padding:10px;font-size:14px}.gl b{color:var(--gold)}
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.env{aspect-ratio:1.4;border-radius:12px;font-family:Bungee;font-size:30px;color:#5b3a1e;background:linear-gradient(160deg,#f5deb3,#d6b37a);box-shadow:0 6px 0 #8a6a3a;position:relative;overflow:hidden}
+.env::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49%,#0002 50%,transparent 51%),linear-gradient(25deg,transparent 49%,#0002 50%,transparent 51%)}
+.env.op{background:#0004;color:var(--mut);box-shadow:none;font-family:Rubik;font-size:14px}
+.env.op::after{display:none}
+.flip{animation:fp .9s}@keyframes fp{0%{transform:rotateY(90deg) scale(.6)}100%{transform:none}}
+.eff{text-align:center}.eff .e{font-size:90px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.pod{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.crown{font-size:70px;text-align:center}
+#timer{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:12px;background:#062016;border:3px solid var(--gold);border-radius:99px;padding:8px 10px 8px 20px;box-shadow:0 8px 30px #000a}
+#timer b{font-family:Bungee;font-size:30px;min-width:2.2em;text-align:center}
+#timer.low b{color:var(--red);animation:bp .5s infinite}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:16px}
+.modal>div{background:var(--card2);border:2px solid var(--gold);border-radius:18px;padding:22px;max-width:440px}
+.mem{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto auto;gap:6px;margin-bottom:6px}
+.mem button{padding:6px 10px}
+</style>
+<div id="timer"><span id="tl"></span><b id="tv"></b><button data-act="tstop">Parar</button></div>
+<canvas id="fx"></canvas>
+<div id="modal"></div>
+<script>
+{
+/* ===================== DATOS ===================== */
+const AREAS={mecanica:['Mecánica','🔧'],medicina:['Medicina','🩺'],arquitectura:['Arquitectura','🏛️'],robotica:['Robótica y programación','🤖'],logistica:['Logística','🚚'],alimentos:['Alimentos','🧪'],administracion:['Administración','📊'],general:['General','🧠']};
+const DEF_TEAMS=[
+ {name:'Equipo Rojo',members:[['Tío Humberto','mecanica'],['Fer','medicina'],['Mahetzi','logistica'],['Leo','arquitectura'],['Rafa','robotica'],['Wany','general'],['Ary','general'],['Noé','general']]},
+ {name:'Equipo Azul',members:[['Emiliano','mecanica'],['Jay','alimentos'],['Ángel','arquitectura'],['Emanuel','general'],['Logan','administracion'],['Fany','general'],['Lalo','general'],['Nati','general']]}];
+
+// Precio justo: precios de referencia aproximados en pesos mexicanos (el juez los puede corregir)
+const PRODUCTS=[
+ {e:'🎮',b:'Sony',n:'PlayStation 5 Slim con lector de discos',c:'Tecnología',d:'Consola de última generación, 1 TB de almacenamiento, incluye un control DualSense.',p:11999},
+ {e:'🕹️',b:'Nintendo',n:'Nintendo Switch 2',c:'Tecnología',d:'Consola híbrida: se juega en la tele o en modo portátil. Pantalla de 7.9".',p:9999},
+ {e:'💻',b:'Apple',n:'MacBook Air 13" con chip M4',c:'Tecnología',d:'Laptop ultradelgada, 16 GB de memoria y 256 GB de almacenamiento.',p:21999},
+ {e:'🎧',b:'Apple',n:'AirPods Pro 2',c:'Tecnología',d:'Audífonos inalámbricos con cancelación activa de ruido y estuche USB-C.',p:5499},
+ {e:'📺',b:'Samsung',n:'Pantalla 65" Crystal UHD 4K',c:'Tecnología',d:'Smart TV de 65 pulgadas con resolución 4K y apps integradas.',p:10999},
+ {e:'📱',b:'Apple',n:'iPhone 16 Pro Max 256 GB',c:'Tecnología',d:'Pantalla de 6.9", cuerpo de titanio, cámara con zoom óptico de 5x.',p:32999},
+ {e:'🚗',b:'Nissan',n:'Nissan Versa Sense',c:'Autos y lujo',d:'Sedán de agencia, versión de entrada. Uno de los autos más vendidos de México.',p:315000},
+ {e:'⚡',b:'Tesla',n:'Tesla Model 3',c:'Autos y lujo',d:'Sedán 100% eléctrico, autonomía de más de 500 km por carga.',p:819000},
+ {e:'⌚',b:'Rolex',n:'Rolex Submariner Date (acero)',c:'Autos y lujo',d:'Reloj de buceo suizo, automático, resistente a 300 m de profundidad. Precio de boutique.',p:230000},
+ {e:'🏎️',b:'Lamborghini',n:'Lamborghini Temerario',c:'Autos y lujo',d:'Superdeportivo híbrido V8, más de 900 caballos de fuerza.',p:7500000},
+ {e:'👟',b:'Nike',n:'Air Jordan 1 Retro High OG',c:'Autos y lujo',d:'Tenis clásicos de bota alta, de piel. Precio de tienda oficial.',p:3899},
+ {e:'👜',b:'Louis Vuitton',n:'Bolsa Neverfull MM',c:'Autos y lujo',d:'Bolsa tote de lona con el monograma de la marca, tamaño mediano.',p:46000},
+ {e:'🥤',b:'Oster',n:'Licuadora Oster de vaso de vidrio',c:'Casa y rancho',d:'Licuadora clásica de 10 velocidades con vaso de vidrio de 1.25 L.',p:1299},
+ {e:'🧊',b:'Mabe',n:'Refrigerador Mabe 14 pies cúbicos',c:'Casa y rancho',d:'Refrigerador de dos puertas, sin escarcha, acabado acero.',p:10499},
+ {e:'🚜',b:'John Deere',n:'Tractor John Deere 5075E',c:'Casa y rancho',d:'Tractor agrícola de 75 caballos de fuerza, nuevo de agencia.',p:950000},
+ {e:'🪚',b:'Stihl',n:'Motosierra Stihl MS 250',c:'Casa y rancho',d:'Motosierra de gasolina para leña y poda, espada de 16 pulgadas.',p:7999},
+ {e:'🐄',b:'Ganado',n:'Vaca lechera Holstein',c:'Casa y rancho',d:'Vaca adulta de raza Holstein, lista para producir leche.',p:40000},
+ {e:'🐎',b:'Ganado',n:'Caballo Cuarto de Milla registrado',c:'Casa y rancho',d:'Caballo joven con registro de raza, manso y domado.',p:80000},
+ {e:'🧺',b:'Whirlpool',n:'Lavadora Whirlpool 20 kg',c:'Casa y rancho',d:'Lavadora de carga superior para 20 kg de ropa.',p:9999},
+ {e:'💦',b:'Kärcher',n:'Hidrolavadora Kärcher K2',c:'Casa y rancho',d:'Hidrolavadora eléctrica para lavar coches, banquetas y herramienta.',p:2299}];
+
+// Trivia numérica (1 contra 1)
+const TRIVIA=[
+ {c:'Cultura general',q:'¿Cuántos huesos tiene el cuerpo de un adulto?',a:206,u:'huesos',f:'Un bebé nace con unos 300; varios se fusionan al crecer.'},
+ {c:'Cultura general',q:'¿En qué año llegó el ser humano a la Luna por primera vez?',a:1969,u:'',f:'El Apolo 11 alunizó el 20 de julio de 1969.'},
+ {c:'Cultura general',q:'¿Cuántas teclas tiene un piano estándar?',a:88,u:'teclas',f:'52 blancas y 36 negras.'},
+ {c:'Cultura general',q:'¿Cuántos metros mide la Torre Eiffel (con antenas)?',a:330,u:'m',f:'Cuando se construyó en 1889 medía 300 m.'},
+ {c:'Cultura general',q:'¿Cuántos kilómetros por segundo recorre la luz (aprox.)?',a:300000,u:'km/s',f:'El valor exacto es 299,792 km/s.'},
+ {c:'Cultura general',q:'¿Cuántos kilómetros mide la Gran Muralla China contando todas sus secciones?',a:21196,u:'km',f:'Es el dato oficial de la medición de China en 2012.'},
+ {c:'México',q:'¿En qué año se fundó México-Tenochtitlan?',a:1325,u:'',f:'Según la tradición, donde vieron el águila sobre el nopal.'},
+ {c:'México',q:'¿Cuántos millones de habitantes tenía México en el Censo 2020?',a:126,u:'millones',f:'El Censo 2020 del INEGI contó 126 millones de personas.'},
+ {c:'México',q:'¿Cuántos metros de altura tiene el Pico de Orizaba?',a:5636,u:'m',f:'Es la montaña más alta de México.'},
+ {c:'México',q:'¿En qué año se inauguró el Estadio Azteca?',a:1966,u:'',f:'Fue sede de las finales de los Mundiales de 1970 y 1986.'},
+ {c:'México',q:'¿Cuántos estados tiene México, sin contar la Ciudad de México?',a:31,u:'estados',f:'Con la CDMX son 32 entidades federativas.'},
+ {c:'México',q:'¿Cuántos metros mide de alto la Pirámide del Sol en Teotihuacan (aprox.)?',a:65,u:'m',f:'Es una de las pirámides más grandes de Mesoamérica.'},
+ {c:'Profesiones · Medicina',q:'¿Cuántas veces late el corazón de un adulto en un día (aprox.)?',a:100000,u:'latidos',f:'Unos 70 latidos por minuto dan cerca de 100 mil al día.'},
+ {c:'Profesiones · Medicina',q:'¿Cuántos litros de sangre tiene un adulto (aprox.)?',a:5,u:'litros',f:'Un adulto tiene entre 4.5 y 5.5 litros.'},
+ {c:'Profesiones · Medicina',q:'¿Cuántos dientes tiene un adulto contando las muelas del juicio?',a:32,u:'dientes',f:'Sin las muelas del juicio son 28.'},
+ {c:'Profesiones · Arquitectura',q:'¿Cuántos metros mide el Burj Khalifa de Dubái?',a:828,u:'m',f:'Es el edificio más alto del mundo desde 2010.'},
+ {c:'Profesiones · Mecánica',q:'¿Cuántos caballos de fuerza tiene un Bugatti Chiron?',a:1500,u:'hp',f:'Su motor W16 tiene cuatro turbos.'},
+ {c:'Profesiones · Programación',q:'¿En qué año se publicó la primera versión de Python?',a:1991,u:'',f:'La creó Guido van Rossum.'},
+ {c:'Profesiones · Robótica',q:'¿Cuántos ejes (grados de libertad) tiene un brazo robótico industrial típico?',a:6,u:'ejes',f:'Con 6 ejes puede llegar a cualquier punto y orientación.'},
+ {c:'Profesiones · Alimentos',q:'¿A cuántos °C se pasteuriza la leche en el método rápido (HTST)?',a:72,u:'°C',f:'Se calienta a 72 °C por 15 segundos.'},
+ {c:'Profesiones · Logística',q:'¿Cuántos contenedores (TEU) carga el barco portacontenedores más grande del mundo (aprox.)?',a:24000,u:'TEU',f:'Los más grandes, como el MSC Irina, pasan de 24 mil.'},
+ {c:'Profesiones · Administración',q:'¿En qué año se fundó Grupo Bimbo?',a:1945,u:'',f:'Nació en la Ciudad de México.'}];
+
+// Retos de especialista: nadie puede contestar la pregunta de su propia área
+const ESP=[
+ {a:'mecanica',q:'Si un coche echa humo AZUL por el escape, ¿qué suele indicar?',o:['Que está quemando aceite','Que le falta gasolina','Que la batería está baja','Que las llantas están desinfladas'],k:0,x:'Humo azul = aceite. Humo blanco espeso = anticongelante. Humo negro = demasiada gasolina.'},
+ {a:'mecanica',q:'¿Qué hace el alternador?',o:['Enfría el motor','Carga la batería con el motor encendido','Cambia las velocidades','Frena las llantas'],k:1,x:'El alternador genera electricidad cuando el motor gira y recarga la batería.'},
+ {a:'mecanica',q:'Un rechinido agudo al frenar normalmente indica…',o:['Aceite sucio','Balatas gastadas','Falta de aire en llantas','Radiador tapado'],k:1,x:'Muchas balatas traen un testigo metálico que rechina cuando ya están gastadas.'},
+ {a:'medicina',q:'¿Qué órgano produce la insulina?',o:['Hígado','Riñón','Páncreas','Vesícula'],k:2,x:'El páncreas produce insulina para controlar el azúcar en la sangre.'},
+ {a:'medicina',q:'Ves a alguien tirado en el piso. ¿Qué haces PRIMERO?',o:['Darle agua','Revisar que el lugar sea seguro y si responde y respira','Levantarlo rápido','Ponerle alcohol en la nariz'],k:1,x:'Primero tu seguridad, luego ver si responde y respira, y pedir ayuda al 911.'},
+ {a:'medicina',q:'¿Cuál es el hueso más largo del cuerpo?',o:['Húmero','Tibia','Fémur','Columna'],k:2,x:'El fémur, en el muslo, es el hueso más largo y fuerte.'},
+ {a:'arquitectura',q:'En un plano a escala 1:100, ¿cuánto miden en la realidad 5 cm del plano?',o:['50 cm','5 m','50 m','500 m'],k:1,x:'1:100 significa que 1 cm del plano = 100 cm reales. 5 cm = 500 cm = 5 m.'},
+ {a:'arquitectura',q:'¿Qué arquitecto mexicano ganó el Premio Pritzker en 1980?',o:['Luis Barragán','Pedro Ramírez Vázquez','Ricardo Legorreta','Teodoro González de León'],k:0,x:'Luis Barragán, famoso por sus muros de colores y el uso de la luz.'},
+ {a:'arquitectura',q:'¿Qué elemento de un edificio trabaja principalmente a COMPRESIÓN (lo aplastan)?',o:['Un cable','Una columna','Un tirante','Una cuerda'],k:1,x:'La columna recibe el peso de arriba y lo baja al suelo: trabaja a compresión.'},
+ {a:'robotica',q:'Un robot está en (0,0) mirando al norte. Avanza 2, gira a la derecha, avanza 3, gira a la derecha, avanza 1. ¿Dónde queda?',o:['(3, 1)','(2, 3)','(3, 3)','(1, 3)'],k:0,x:'Avanza al norte a (0,2), gira al este y llega a (3,2), gira al sur y baja a (3,1).'},
+ {a:'robotica',q:'¿Cuánto vale el número binario 1010 en decimal?',o:['8','10','12','1010'],k:1,x:'1×8 + 0×4 + 1×2 + 0×1 = 10.'},
+ {a:'robotica',q:'Un sensor que mide distancias usando ondas de sonido se llama…',o:['Infrarrojo','Giroscopio','Ultrasónico','Termopar'],k:2,x:'El ultrasónico manda un sonido y mide cuánto tarda en regresar el eco.'},
+ {a:'logistica',q:'¿Qué significa FIFO en un almacén?',o:['Lo último que entra sale primero','Lo primero que entra sale primero','Lo más caro sale primero','Se vende al azar'],k:1,x:'First In, First Out: lo que llegó primero se despacha primero.'},
+ {a:'logistica',q:'Un camión recorre 300 km a 60 km/h. ¿Cuántas horas tarda?',o:['3','4','5','6'],k:2,x:'Tiempo = distancia ÷ velocidad = 300 ÷ 60 = 5 horas.'},
+ {a:'logistica',q:'¿Qué es un "cuello de botella" en un proceso?',o:['La etapa más lenta, que frena todo','El almacén más grande','Un tipo de envase','El cliente más importante'],k:0,x:'Toda la línea solo va tan rápido como su etapa más lenta.'},
+ {a:'alimentos',q:'¿Para qué sirve pasteurizar la leche?',o:['Para hacerla más dulce','Para eliminar microbios dañinos con calor','Para quitarle la grasa','Para hacerla en polvo'],k:1,x:'Se calienta un tiempo corto para matar microorganismos sin cambiar mucho el sabor.'},
+ {a:'alimentos',q:'¿Qué convierte la leche en yogur?',o:['Levaduras de pan','Bacterias lácticas','Vinagre','Sal'],k:1,x:'Bacterias lácticas como Lactobacillus fermentan el azúcar de la leche.'},
+ {a:'alimentos',q:'¿A qué temperatura máxima debe estar un refrigerador para conservar alimentos?',o:['4 °C','10 °C','15 °C','0 °C exactos'],k:0,x:'A 4 °C o menos las bacterias crecen muy lento.'},
+ {a:'administracion',q:'Vendes en $100 algo que te costó $60. ¿Cuál es tu margen de ganancia sobre la venta?',o:['60%','40%','160%','30%'],k:1,x:'Ganas $40 de cada $100 vendidos: 40%.'},
+ {a:'administracion',q:'¿Qué significan las siglas FODA?',o:['Finanzas, Operación, Dirección, Administración','Fortalezas, Oportunidades, Debilidades, Amenazas','Fondos, Obligaciones, Deudas, Activos','Fuerza, Orden, Disciplina, Acción'],k:1,x:'Es la herramienta clásica para analizar una empresa por dentro y por fuera.'},
+ {a:'administracion',q:'¿Qué es el punto de equilibrio?',o:['Cuando ganas el doble','Cuando los ingresos igualan a los costos totales','Cuando no tienes deudas','Cuando vendes todo el inventario'],k:1,x:'No ganas ni pierdes: a partir de ahí cada venta ya es ganancia.'},
+ {a:'general',q:'Si me nombras, desaparezco. ¿Qué soy?',o:['Un secreto','El silencio','Una sombra','El aire'],k:1,x:'En cuanto dices "silencio", ya no hay silencio.'},
+ {a:'general',q:'Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuánto pesa el ladrillo?',o:['1.5 kg','2 kg','1 kg','3 kg'],k:1,x:'Si medio ladrillo pesa 1 kg, el ladrillo completo pesa 2 kg.'},
+ {a:'general',q:'¿Cuántos meses del año tienen 28 días?',o:['1','2','6','12'],k:3,x:'¡Todos! Los 12 meses tienen por lo menos 28 días.'}];
+
+// Bolsa: precios de juego (no reales), empresas reales
+const STOCKS=[
+ {t:'AAPL',n:'Apple',e:'🍎',d:'iPhone, Mac',p:200},
+ {t:'NVDA',n:'NVIDIA',e:'🧠',d:'Chips para IA',p:150},
+ {t:'TSLA',n:'Tesla',e:'⚡',d:'Autos eléctricos',p:250},
+ {t:'KO',n:'Coca-Cola',e:'🥤',d:'Refrescos',p:60},
+ {t:'BIMBO',n:'Grupo Bimbo',e:'🍞',d:'Pan y galletas',p:70},
+ {t:'AMZN',n:'Amazon',e:'📦',d:'Tienda en línea',p:180},
+ {t:'NFLX',n:'Netflix',e:'🎬',d:'Series y películas',p:300},
+ {t:'NTDO',n:'Nintendo',e:'🍄',d:'Videojuegos',p:90}];
+const NEWS=[
+ {h:'NVIDIA vende una cantidad récord de chips para inteligencia artificial',fx:{NVDA:18},x:'Más ventas = más ganancias. Los inversionistas quieren tener una parte de esa empresa y la acción sube.'},
+ {h:'Tesla vende menos autos que el año pasado… pero los analistas esperaban algo mucho peor',fx:{TSLA:8},x:'Truco: la bolsa se mueve por EXPECTATIVAS. Era mala noticia, pero menos mala de lo esperado, y la acción sube.'},
+ {h:'Apple venderá menos iPhones este año, pero cada uno más caro y con más ganancia',fx:{AAPL:6},x:'Vender menos no siempre es malo: si ganas más por cada uno, la ganancia total puede crecer.'},
+ {h:'Ola de calor histórica en todo el país',fx:{KO:10},x:'Con calor la gente toma más refrescos. Coca-Cola vende más.'},
+ {h:'El precio del trigo sube 40% en todo el mundo',fx:{BIMBO:-12},x:'El trigo es la materia prima del pan. A Bimbo le cuesta más hacer cada pan y gana menos.'},
+ {h:'Netflix pierde 2 millones de suscriptores en un trimestre',fx:{NFLX:-20},x:'Menos clientes que pagan cada mes = menos ingresos. La acción cae fuerte.'},
+ {h:'Amazon abre 5 centros de envío en México: entregas en 1 día',fx:{AMZN:9},x:'Entregas más rápidas atraen más compradores y más ventas futuras.'},
+ {h:'El nuevo juego de Mario se agota en 2 días',fx:{NTDO:15},x:'Un éxito de ventas = más ganancias para Nintendo.'},
+ {h:'Hackeo masivo: roban datos de clientes de Amazon',fx:{AMZN:-10},x:'Pierde confianza de los clientes y puede pagar multas. La acción baja.'},
+ {h:'Escasez de chips en todo el mundo',fx:{NVDA:6,TSLA:-8,AAPL:-5,NTDO:-6},x:'Al que FABRICA chips le conviene (los vende más caros). A los que los COMPRAN para sus productos, no.'},
+ {h:'Coca-Cola anuncia que repartirá más dividendos',fx:{KO:6},x:'Dividendo = parte de la ganancia que la empresa reparte a sus accionistas. Más dividendo, más gente quiere la acción.'},
+ {h:'Rumor: Apple quiere comprar Netflix',fx:{NFLX:25,AAPL:-3},x:'Cuando una empresa compra a otra, suele pagar más que su precio. La comprada sube; la compradora baja un poco porque gastará mucho.'},
+ {h:'Tesla llama a revisión 300,000 autos por una falla en los frenos',fx:{TSLA:-12},x:'Arreglar autos cuesta mucho dinero y daña su imagen.'},
+ {h:'Bimbo compra una panificadora en Europa',fx:{BIMBO:6},x:'Crecer a otros países = más ventas en el futuro.'},
+ {h:'Nintendo retrasa un año su juego más esperado',fx:{NTDO:-10},x:'Las ventas que se esperaban este año se van al siguiente.'},
+ {h:'Suben las tasas de interés: pedir prestado sale más caro',fx:{TSLA:-6,AMZN:-4,NFLX:-4},x:'Con tasas altas, la gente compra menos a crédito y las empresas que crecen con deuda sufren. Las de productos básicos casi no se mueven.'}];
+
+const ENV=[
+ {id:'plus40',e:'💰',t:'+40 fichas',d:'El banco les regala 40 fichas.'},
+ {id:'steal25',e:'🦹',t:'Roba 25',d:'Le quitan 25 fichas al otro equipo.'},
+ {id:'x15',e:'🚀',t:'Fichas ×1.5',d:'Sus fichas crecen 50% (máximo +60).'},
+ {id:'half',e:'💥',t:'Pierden la mitad',d:'Se les va la mitad de sus fichas (máximo 50).'},
+ {id:'empty',e:'🕸️',t:'Sobre vacío',d:'No hay nada. Pagaron por aire.'},
+ {id:'robin',e:'🏹',t:'Robin Hood',d:'El equipo con más fichas le da 20 al otro.'},
+ {id:'x2back',e:'🃏',t:'Comodín de regreso',d:'Recuperan su comodín x2 (o +15 si no lo habían usado).'},
+ {id:'bomb',e:'🧨',t:'Bomba',d:'Pierden 30 fichas.'},
+ {id:'roul',e:'🎲',t:'Ruleta',d:'50% de ganar 50 fichas, 50% de perder 25.'}];
+
+const GAMES=[
+ {k:'pj',e:'💲',t:'Precio justo',m:'En equipo',d:'Productos reales de marcas conocidas. El equipo discute y manda a uno a escribir el precio. El más cercano gana.'},
+ {k:'tr',e:'🧠',t:'Trivia con apuestas',m:'1 contra 1',d:'Cada equipo manda a un jugador. Pregunta con respuesta en número: gana quien quede más cerca.'},
+ {k:'es',e:'🎡',t:'Retos de especialista',m:'Individual por turnos',d:'Ruleta de áreas: mecánica, medicina, arquitectura… El especialista NO puede contestar, solo aconsejar 30 segundos.'},
+ {k:'bo',e:'📈',t:'Bolsa del rancho',m:'En equipo',d:'Compran y venden acciones de Apple, NVIDIA, Tesla, Coca-Cola y más. Las noticias mueven los precios.'},
+ {k:'su',e:'✉️',t:'Subasta de sobres',m:'En equipo',d:'Sobres misteriosos con premios y castigos. Pujan a ciegas: el que más ofrece se lo lleva.'}];
+
+/* ===================== ESTADO ===================== */
+const KEY='apuesta-rancho-v2';
+let S,modal=null,lastChips=null,spinning=false;
+const fresh=()=>({scr:'home',teams:DEF_TEAMS.map(t=>({name:t.name,chips:100,x2:false,members:t.members.map(([n,a])=>({n,a,p:0,c:20,w:0}))})),log:[],undo:[],used:{pj:[],tr:[],es:[],nw:[]},g:null,turn:0});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.teams)return s}catch(e){}return null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===================== SONIDO ===================== */
+let AC;
+function audioInit(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(AC.state==='suspended')AC.resume().catch(()=>{})}
+function tone(f,d=.15,type='sine',v=.15,w=0){if(!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const SFX={win(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.18,i*.09))},lose(){[392,330,262].forEach((f,i)=>tone(f,.28,'sawtooth',.07,i*.16))},tick(){tone(880,.05,'square',.05)},coin(){tone(1200,.08,'square',.05);tone(1600,.12,'square',.05,.07)},drum(){for(let i=0;i<16;i++)tone(110+i*5,.06,'triangle',.14,i*.06)},buzz(){tone(140,.6,'sawtooth',.12)}};
+
+function confetti(){if(RM)return;const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,v:2+Math.random()*4,s:5+Math.random()*7,a:Math.random()*6,h:rnd(['#f6c435','#ef4444','#3b82f6','#fff','#4ade80'])}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.h;x.fillRect(p.x+Math.sin(p.a)*10,p.y,p.s,p.s*.6)});if(++n<240)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ===================== TEMPORIZADOR ===================== */
+let T=null;
+function timer(sec,label){clearInterval(T?.iv);T={end:Date.now()+sec*1000,label};$('timer').style.display='flex';$('tl').textContent=label;const up=()=>{const s=Math.max(0,Math.ceil((T.end-Date.now())/1000));$('tv').textContent=s;$('timer').classList.toggle('low',s<=5);if(s<=5&&s>0)SFX.tick();if(s===0){SFX.buzz();clearInterval(T.iv);setTimeout(()=>{if(T&&Date.now()>=T.end)$('timer').style.display='none'},2500)}};up();T.iv=setInterval(up,1000)}
+function tstop(){clearInterval(T?.iv);T=null;$('timer').style.display='none'}
+
+/* ===================== FICHAS ===================== */
+function snap(){S.undo.push(JSON.stringify({teams:S.teams,log:S.log,used:S.used}));if(S.undo.length>20)S.undo.shift()}
+function pay(i,a,why){const t=S.teams[i];const real=a<0?-Math.min(-a,t.chips):a;t.chips+=real;S.log.unshift({t:i,a:real,w:why});return real}
+function payP(i,j,a){const m=S.teams[i].members[j];if(!m)return 0;const real=a<0?-Math.min(-a,m.c):a;m.c+=real;return real}
+// Duelo entre equipos: el que pierde entrega su apuesta; el comodín x2 duplica lo que arriesgas
+function duel(w,why){const g=S.g;snap();g.reps.forEach((r,i)=>{if(r!=null)S.teams[i].members[r].p++});
+ g.x2.forEach((v,i)=>{if(v)S.teams[i].x2=true});
+ if(w<0){S.log.unshift({t:-1,a:0,w:why+': empate'});g.out={w:-1};return}
+ const l=1-w,lost=-pay(l,-(g.bets[l]*(g.x2[l]?2:1)),why);const bonus=g.x2[w]?g.bets[w]:0;pay(w,lost+bonus,why);
+ // apuesta personal entre representantes
+ let pp=0;if(g.reps[0]!=null&&g.reps[1]!=null){pp=-payP(l,g.reps[l],-(g.pb[l]||0));payP(w,g.reps[w],pp);S.teams[w].members[g.reps[w]].w++}
+ else if(g.reps[w]!=null)S.teams[w].members[g.reps[w]].w++;
+ g.out={w,gain:lost+bonus,lost,pp}}
+function rescue(i){snap();pay(i,15,'Rescate del banco')}
+
+/* ===================== RONDAS ===================== */
+const base=k=>({k,ph:'show',bets:[10,10],pb:[3,3],x2:[false,false],reps:[null,null],ans:[null,null],step:0});
+function pick(list,key){let free=list.map((_,i)=>i).filter(i=>!S.used[key].includes(i));if(!free.length){S.used[key]=[];free=list.map((_,i)=>i)}const i=rnd(free);S.used[key].push(i);return i}
+const NEW={
+ pj(){const g=base('pj');g.item=pick(PRODUCTS,'pj');g.ph='show';return g},
+ tr(){const g=base('tr');g.item=pick(TRIVIA,'tr');g.ph='show';return g},
+ es(){const g=base('es');g.ph='spin';g.area=null;g.item=null;return g},
+ bo(){const g=base('bo');g.ph='show';g.r=0;g.N=6;const ids=NEWS.map((_,i)=>i).filter(i=>!S.used.nw.includes(i));g.news=shuffle(ids.length>=6?ids:NEWS.map((_,i)=>i)).slice(0,6);S.used.nw.push(...g.news);if(S.used.nw.length>=NEWS.length)S.used.nw=[];g.px={};g.hist={};STOCKS.forEach(s=>{g.px[s.t]=s.p;g.hist[s.t]=[s.p]});g.port=[{cash:10000,h:{}},{cash:10000,h:{}}];g.tab=0;g.last=null;return g},
+ su(){const g=base('su');g.ph='pick';g.env=shuffle(ENV.map(e=>e.id)).slice(0,6);g.opened=[null,null,null,null,null,null];g.cur=null;return g}};
+
+/* ===================== VISTAS ===================== */
+function score(){return S.teams.map((t,i)=>`<div class="tm t${i}" id="tm${i}"><span class="chip"></span><span class="nm">${esc(t.name)}<br><span class="small" style="font-weight:400">${t.x2?'comodín usado':'comodín x2 listo'}</span></span><b>${t.chips}</b></div>`).join('')}
+
+function betPanel(o={}){const g=S.g,idx=o.solo!=null?[o.solo]:[0,1];
+ return `<div class="bets">${idx.map(i=>{const t=S.teams[i],max=Math.max(1,Math.min(o.max||50,t.chips));g.bets[i]=Math.min(Math.max(1,g.bets[i]),max);const rep=g.reps[i]!=null?t.members[g.reps[i]]:null,pmax=rep?Math.min(10,rep.c):0;if(rep)g.pb[i]=Math.min(g.pb[i]||0,pmax);
+ return `<div class="bet t${i}"><h3>${esc(t.name)}</h3>
+ ${t.chips<1?`<p>Sin fichas.</p><button data-act="rescue" data-v="${i}">Pedir rescate al banco (+15)</button>`:`
+ <label>Apuesta del equipo: <b id="bv${i}">${g.bets[i]}</b> fichas</label>
+ <input type="range" min="1" max="${max}" value="${g.bets[i]}" data-in="bet" data-v="${i}" aria-label="Apuesta de ${esc(t.name)}">
+ <div class="quick">${[5,10,25,50].filter(v=>v<max).map(v=>`<button data-act="setbet" data-v="${i}:${v}">${v}</button>`).join('')}<button data-act="setbet" data-v="${i}:${max}">Todo (${max})</button></div>
+ ${t.x2?'<p class="mut small">Comodín x2 ya usado</p>':`<button class="x2 ${g.x2[i]?'on':''}" data-act="x2" data-v="${i}">${g.x2[i]?'Comodín x2 ACTIVADO':'Usar comodín x2 (una vez)'}</button>`}`}
+ ${o.noRep?'':`<p class="lbl">${o.repLabel||'¿A quién mandan?'}</p>${repPick(i,o.area)}
+ ${rep&&!o.noPersonal?`<label class="small" style="margin-top:8px">Apuesta personal de ${esc(rep.n)}: <b id="pv${i}">${g.pb[i]}</b> de sus ${rep.c} fichas</label><input type="range" min="0" max="${pmax}" value="${g.pb[i]}" data-in="pbet" data-v="${i}" aria-label="Apuesta personal">`:''}`}
+ </div>`}).join('')}</div>`}
+function repPick(i,area){const t=S.teams[i];return `<div class="reps">${t.members.map((m,j)=>{const no=area&&m.a===area;return `<button class="rep ${S.g.reps[i]===j?'on':''} ${m.p?'':'new'}" ${no?'disabled':''} data-act="rep" data-v="${i}:${j}">${esc(m.n)}<small>${no?'especialista: no puede':(m.p?`jugó ${m.p}× · ${m.c} fichas`:'aún no juega')}</small></button>`}).join('')}</div>`}
+function secret(label){const g=S.g,i=g.step,t=S.teams[i],r=g.reps[i]!=null?t.members[g.reps[i]].n:'su representante';
+ return `<div class="sec t${i}" id="secbox"><p style="font-size:18px">Turno de <b>${esc(t.name)}</b>.<br>Que pase <b>${esc(r)}</b> y que el otro equipo no vea.</p><input id="sec" inputmode="decimal" autocomplete="off" placeholder="${label}" aria-label="${label}"><button class="big" data-act="secretok">Guardar y ocultar</button></div>`}
+const who=i=>{const g=S.g;return g.reps[i]!=null?S.teams[i].members[g.reps[i]].n:S.teams[i].name};
+
+const V={};
+V.home=()=>`<section class="hero"><div><h1>La Gran Apuesta del Rancho</h1><p>Dos equipos, fichas en la mesa y cinco juegos donde gana el que piensa mejor… y el que sabe apostar. Cada equipo empieza con <b>100 fichas</b> de equipo y cada jugador con <b>20 fichas personales</b>.</p><div class="row" style="margin-top:14px"><button class="big" data-act="go" data-v="rules">Cómo se juega</button><button data-act="go" data-v="setup">Equipos y jugadores</button></div></div>
+<div class="table" aria-hidden="true"><i style="left:12%;top:18%">💲</i><i style="left:42%;top:8%">📈</i><i style="left:70%;top:22%">✉️</i><i style="left:22%;top:56%">🎡</i><i style="left:56%;top:55%">🧠</i><i style="left:44%;top:36%;font-size:60px">🪙</i></div></section>
+<h2 style="color:var(--gold)">Elige el juego</h2><div class="grid">${GAMES.map(g=>`<button class="gc" data-act="start" data-v="${g.k}"><span class="ic">${g.e}</span><h3>${g.t}</h3><span><span class="tag">${g.m}</span><span class="tag">con apuestas</span></span><span class="mut small">${g.d}</span></button>`).join('')}
+<button class="gc" data-act="go" data-v="end"><span class="ic">🏆</span><h3>Podio final</h3><span class="mut small">Equipo ganador, mejor jugador individual e historial de jugadas.</span></button></div>
+<div class="panel"><h3 style="color:var(--gold)">Últimas jugadas</h3>${S.log.length?S.log.slice(0,6).map(l=>`<div class="small">${l.t<0?'⚖️':l.a>=0?'🟢':'🔴'} ${l.t<0?'':esc(S.teams[l.t].name)+' '+(l.a>=0?'+':'')+l.a+' · '}${esc(l.w)}</div>`).join(''):'<p class="mut small">Aún no hay jugadas.</p>'}<div class="row" style="margin-top:10px"><button data-act="reset">Reiniciar todo</button></div></div>`;
+
+V.rules=()=>`<div class="ttl"><h2>Cómo se juega</h2></div><div class="grid">
+${[['🪙','Fichas de equipo','Cada equipo empieza con 100. Antes de cada ronda el equipo apuesta. El que pierde entrega su apuesta al ganador. Gana el equipo con más fichas al final.'],
+['🙋','Fichas personales','Cada jugador tiene 20. Cuando dos representantes se enfrentan, también apuestan de sus fichas personales. Al final hay premio al mejor jugador.'],
+['🃏','Comodín x2','Una vez en todo el juego cada equipo puede duplicar: si gana, el banco le da su apuesta extra; si pierde, entrega el doble.'],
+['🎯','¿A quién mandan?','En cada ronda el equipo elige a su representante. Todos deben jugar: la app marca a quien aún no ha participado.'],
+['🚫','Regla del especialista','En los retos, el que estudia esa área NO puede contestar. Solo puede aconsejar 30 segundos.'],
+['🆘','Sin fichas','Si un equipo se queda en 0, el banco le presta 15 para seguir jugando.']].map(r=>`<div class="gc"><span class="ic">${r[0]}</span><h3>${r[1]}</h3><span>${r[2]}</span></div>`).join('')}</div>
+<div class="row" style="margin-top:16px"><button class="big" data-act="go" data-v="home">¡A jugar!</button></div>`;
+
+V.setup=()=>`<div class="ttl"><h2>Equipos y jugadores</h2></div><p class="mut">Cambia nombres, mueve jugadores de equipo y marca el área de cada quien (sirve para los retos de especialista). Los cambios se guardan solos.</p>
+<div class="bets">${S.teams.map((t,i)=>`<div class="bet t${i}"><label>Nombre del equipo<input data-in="tname" data-v="${i}" value="${esc(t.name)}"></label>
+<div class="row" style="margin:10px 0"><span>Fichas: <b>${t.chips}</b></span><button data-act="adj" data-v="${i}:-10">−10</button><button data-act="adj" data-v="${i}:10">+10</button></div>
+${t.members.map((m,j)=>`<div class="mem"><input data-in="mname" data-v="${i}:${j}" value="${esc(m.n)}" aria-label="Nombre"><select data-ch="marea" data-v="${i}:${j}" aria-label="Área">${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${m.a===k?'selected':''}>${v[1]} ${v[0]}</option>`).join('')}</select><button data-act="mmove" data-v="${i}:${j}" title="Mover al otro equipo">⇄</button><button data-act="mdel" data-v="${i}:${j}" title="Quitar">✕</button></div>`).join('')}
+<button data-act="madd" data-v="${i}">+ Agregar jugador</button></div>`).join('')}</div>
+<div class="row" style="margin-top:16px"><button class="big" data-act="go" data-v="home">Listo</button></div>`;
+
+/* ---- Precio justo ---- */
+V.pj=()=>{const g=S.g,p=PRODUCTS[g.item],price=g.fix??p.p;
+ const head=`<div class="ttl"><h2>💲 Precio justo</h2><span class="step">${p.c}</span><span class="step">En equipo</span></div>
+ <div class="panel prod"><div class="em">${p.e}</div><div><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><p class="mut small">¿Cuánto cuesta nuevo en México, en pesos? Gana el más cercano.</p></div></div>`;
+ if(g.ph==='show')return head+`<p>El equipo discute el precio y manda a <b>uno</b> a escribirlo en secreto.</p>${betPanel({repLabel:'¿Quién escribe el precio?'})}<div class="row" style="margin-top:16px"><button class="big" data-act="pjgo">Escribir precios en secreto</button><button data-act="timer" data-v="60">Dar 60 s para discutir</button><button data-act="newround">Otro producto</button></div>`;
+ if(g.ph==='secret')return head+secret('Precio en pesos');
+ if(g.ph==='ready')return head+`<div class="sec" style="border-color:var(--gold)"><p style="font-size:20px">Los dos precios están guardados.</p><button class="big" data-act="pjreveal">¡Revelar precio!</button></div>`;
+ const o=g.out,d=g.ans.map(a=>Math.abs(a-price));
+ return head+`<div style="text-align:center"><div class="mut">Precio de referencia</div><div class="money" data-count="${price}" data-pre="$">$${fmt(price)}</div></div>
+ <div class="res">${[0,1].map(i=>`<div class="rc t${i} ${o.w===i?'win':''}"><div>${esc(S.teams[i].name)} · ${esc(who(i))}</div><div class="v">$${fmt(g.ans[i])}</div><div class="small">${g.ans[i]>price?'Se pasó por':'Le faltaron'} $${fmt(d[i])} (${fmt(Math.round(d[i]/price*1000)/10)}%)</div></div>`).join('')}</div>
+ ${res(o)}${g.exact?`<div class="banner">¡Casi exacto! +15 del banco</div>`:''}
+ <details class="panel"><summary>¿El precio real es otro? Corrígelo</summary><div class="row" style="margin-top:8px"><input id="fixp" inputmode="decimal" placeholder="Precio correcto" style="max-width:240px"><button data-act="pjfix">Recalcular</button></div></details>
+ <div class="row"><button class="big" data-act="newround">Siguiente producto</button><button data-act="go" data-v="home">Volver al inicio</button></div>`};
+function res(o){if(!o)return'';if(o.w<0)return `<div class="banner">¡Empate! Nadie pierde fichas</div>`;return `<div class="banner">¡${esc(S.teams[o.w].name)} gana ${o.gain} fichas!${o.pp?`<div class="small" style="font-family:Rubik">${esc(who(o.w))} se lleva ${o.pp} fichas personales</div>`:''}</div>`}
+
+/* ---- Trivia ---- */
+V.tr=()=>{const g=S.g,q=TRIVIA[g.item];
+ const head=`<div class="ttl"><h2>🧠 Trivia con apuestas</h2><span class="step">${q.c}</span><span class="step">1 contra 1</span></div>`;
+ if(g.ph==='show')return head+`<div class="panel"><p class="q">Categoría: ${esc(q.c)}</p><p class="mut">Todavía no ven la pregunta. Con solo la categoría, ¿cuánto apuestan y a quién mandan al duelo?</p></div>${betPanel({repLabel:'¿Quién va al duelo?'})}<div class="row" style="margin-top:16px"><button class="big" data-act="trgo">Mostrar pregunta</button><button data-act="newround">Otra categoría</button></div>`;
+ const qb=`<div class="panel"><p class="q">${esc(q.q)}</p><p class="mut small">Responde con un número${q.u?' ('+esc(q.u)+')':''}. ${esc(who(0))} contra ${esc(who(1))}.</p></div>`;
+ if(g.ph==='secret')return head+qb+secret('Tu respuesta')+`<div class="row" style="justify-content:center"><button data-act="timer" data-v="30">Cronómetro 30 s</button></div>`;
+ if(g.ph==='ready')return head+qb+`<div class="sec" style="border-color:var(--gold)"><p style="font-size:20px">Respuestas guardadas.</p><button class="big" data-act="trreveal">¡Revelar!</button></div>`;
+ const vals=[...g.ans,q.a],lo=Math.min(...vals),hi=Math.max(...vals),pos=v=>hi===lo?50:5+90*(v-lo)/(hi-lo);
+ return head+qb+`<div style="text-align:center"><div class="mut">Respuesta correcta</div><div class="money" data-count="${q.a}" data-pre="">${fmt(q.a)}</div><p>${esc(q.f)}</p></div>
+ <div class="line"><div class="mk r" style="left:${pos(g.ans[0])}%">${esc(who(0))}<br>${fmt(g.ans[0])}</div><div class="mk b" style="left:${pos(g.ans[1])}%">${esc(who(1))}<br>${fmt(g.ans[1])}</div><div class="mk g" style="left:${pos(q.a)}%;top:-18px">✔</div></div>
+ ${res(g.out)}${g.exact?`<div class="banner">¡Respuesta exacta! +10 del banco</div>`:''}<div class="row"><button class="big" data-act="newround">Siguiente pregunta</button><button data-act="go" data-v="home">Volver al inicio</button></div>`};
+
+/* ---- Especialistas ---- */
+V.es=()=>{const g=S.g,i=S.turn,t=S.teams[i];
+ const left=a=>ESP.filter((q,k)=>q.a===a&&!S.used.es.includes(k)).length;
+ const head=`<div class="ttl"><h2>🎡 Retos de especialista</h2><span class="step">Turno: ${esc(t.name)}</span><span class="step">Individual</span></div>`;
+ const wheel=`<div class="wheel" id="wheel">${Object.entries(AREAS).map(([k,v])=>`<div class="ar ${g.area===k?'hi':''} ${left(k)?'':'done'}" data-ar="${k}"><span class="e">${v[1]}</span>${v[0]}</div>`).join('')}</div>`;
+ if(g.ph==='spin')return head+`<p>Turno de <b>${esc(t.name)}</b>. Giren la ruleta para ver de qué área es la pregunta.</p>${wheel}<div class="row"><button class="big" data-act="spin" ${spinning?'disabled':''}>Girar ruleta</button><button data-act="turn">Pasar turno al otro equipo</button></div>`;
+ const q=ESP[g.item],spec=t.members.filter(m=>m.a===g.area);
+ const ban=spec.length?`<div class="ban">🚫 No puede contestar: <b>${spec.map(m=>esc(m.n)).join(', ')}</b> (especialista en ${AREAS[g.area][0]}). Puede aconsejar 30 segundos.</div>`:`<div class="ban" style="border-color:var(--gold);background:#f6c43522">En este equipo no hay especialista en ${AREAS[g.area][0]}: ¡a puro ingenio!</div>`;
+ if(g.ph==='bet')return head+`<div class="panel"><p class="q">${AREAS[g.area][1]} ${AREAS[g.area][0]}</p>${ban}<p class="mut">Contra el banco: si aciertan, el banco les paga lo apostado; si fallan, pierden lo apostado y el otro equipo puede robar.</p></div>${betPanel({solo:i,area:g.area,repLabel:'¿Quién contesta?',noPersonal:true})}<div class="row" style="margin-top:16px"><button class="big" data-act="esgo">Mostrar pregunta</button></div>`;
+ const opts=(disabled)=>`<div class="opts">${q.o.map((o,k)=>`<button class="opt ${g.ph==='done'&&k===q.k?'ok':''} ${g.pickd===k&&k!==q.k?'bad':''} ${g.reb===k&&k!==q.k?'bad':''}" data-act="${g.ph==='rebote'?'reb':'esans'}" data-v="${k}" ${disabled||(g.ph==='rebote'&&k===g.pickd)?'disabled':''}>${'ABCD'[k]}. ${esc(o)}</button>`).join('')}</div>`;
+ const qb=`<div class="panel"><span class="step">${AREAS[g.area][1]} ${AREAS[g.area][0]}</span><p class="q" style="margin-top:10px">${esc(q.q)}</p>${ban}<p class="small mut">Contesta: <b>${esc(who(i))}</b></p></div>`;
+ if(g.ph==='q')return head+qb+opts(false)+`<div class="row" style="margin-top:14px"><button data-act="timer" data-v="30">Cronómetro 30 s</button>${spec.length?`<button data-act="timer" data-v="30" data-l="Consejo del especialista">Consejo del especialista (30 s)</button>`:''}</div>`;
+ if(g.ph==='rebote')return head+qb+`<div class="banner" style="font-size:24px">¡Rebote para ${esc(S.teams[1-i].name)}!</div><p style="text-align:center">Si aciertan, el banco les paga ${Math.ceil(g.bets[i]/2)} fichas. Pueden elegir a cualquiera.</p>`+opts(false)+`<div class="row" style="margin-top:10px;justify-content:center"><button data-act="rebpass">No quieren rebotar</button></div>`;
+ return head+qb+opts(true)+`<div class="panel"><b>${g.pickd===q.k?'✅ ¡Correcto!':'❌ Incorrecto.'}</b> ${esc(q.x)}</div>${g.msg?`<div class="banner">${esc(g.msg)}</div>`:''}<div class="row"><button class="big" data-act="turn">Siguiente turno: ${esc(S.teams[1-i].name)}</button><button data-act="go" data-v="home">Volver al inicio</button></div>`};
+
+/* ---- Bolsa ---- */
+const val=(g,i)=>g.port[i].cash+STOCKS.reduce((s,k)=>s+(g.port[i].h[k.t]||0)*g.px[k.t],0);
+function spark(arr){const w=80,h=26,lo=Math.min(...arr),hi=Math.max(...arr),pts=arr.map((v,i)=>`${arr.length<2?w:i/(arr.length-1)*w},${hi===lo?h/2:h-(v-lo)/(hi-lo)*h}`).join(' ');return `<svg width="${w}" height="${h}" viewBox="-2 -2 ${w+4} ${h+4}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${arr[arr.length-1]>=arr[0]?'#4ade80':'#f87171'}" stroke-width="2.5"/></svg>`}
+V.bo=()=>{const g=S.g;
+ const head=`<div class="ttl"><h2>📈 Bolsa del rancho</h2><span class="step">${g.ph==='show'?'Preparación':g.ph==='end'?'Cierre':'Noticia '+(g.r+1)+' de '+g.N}</span><span class="step">En equipo</span></div>`;
+ const glos=`<details class="panel" ${g.ph==='show'?'open':''}><summary><b>Diccionario rápido</b></summary><div class="gl">${[['Acción','Un pedacito de una empresa. Si a la empresa le va bien, tu pedacito vale más.'],['Comprar','Pagas el precio de hoy y te quedas con la acción.'],['Vender','Cambias tus acciones por dinero al precio de hoy.'],['Portafolio','Todo lo que tienes: tu dinero más tus acciones.'],['Sube / baja','Las noticias cambian lo que la gente cree que valdrá la empresa.'],['Expectativas','La bolsa reacciona a si la noticia es mejor o peor de lo que se esperaba.'],['Dividendo','Parte de la ganancia que la empresa reparte a sus dueños.'],['Diversificar','No poner todo en una sola empresa, por si le va mal.']].map(([a,b])=>`<div><b>${a}:</b> ${b}</div>`).join('')}</div></details>`;
+ const vals=[0,1].map(i=>val(g,i));
+ const board=`<div class="res">${[0,1].map(i=>`<div class="rc t${i}"><div>${esc(S.teams[i].name)}${g.reps[i]!=null?' · corredor: '+esc(who(i)):''}</div><div class="v">$${fmt(Math.round(vals[i]))}</div><div class="small ${vals[i]>=10000?'up':'dn'}">${vals[i]>=10000?'▲':'▼'} ${fmt(Math.round((vals[i]/10000-1)*1000)/10)}% · efectivo $${fmt(g.port[i].cash)}</div></div>`).join('')}</div>`;
+ if(g.ph==='show')return head+`<div class="panel"><p style="font-size:18px">Cada equipo recibe <b>$10,000 de juego</b> para invertir en empresas reales. Habrá <b>${g.N} noticias</b>. Después de cada noticia, compran o venden antes de que el mercado reaccione. Gana el portafolio que valga más al final.</p><p class="mut small">Las empresas son reales; los precios son inventados para el juego.</p></div>${glos}${betPanel({repLabel:'¿Quién es su corredor de bolsa (el que aprieta los botones)?'})}<div class="row" style="margin-top:16px"><button class="big" data-act="bostart">Abrir el mercado</button></div>`;
+ const nw=NEWS[g.news[Math.min(g.r,g.N-1)]];
+ const p=g.port[g.tab];
+ const mkt=`<div class="tabs">${[0,1].map(i=>`<button class="t${i} ${g.tab===i?'on':''}" data-act="botab" data-v="${i}">${esc(S.teams[i].name)}</button>`).join('')}</div>
+ <p>Efectivo de <b>${esc(S.teams[g.tab].name)}</b>: <b class="disp" style="color:var(--gold)">$${fmt(p.cash)}</b></p>
+ <div class="mkt">${STOCKS.map(s=>{const pr=g.px[s.t],h=g.hist[s.t],ch=h.length>1?(pr/h[h.length-2]-1)*100:0,own=p.h[s.t]||0;
+ return `<div class="st"><div class="n">${s.e} ${s.n} <small>${s.t} · ${s.d}</small></div><div><div class="p">$${fmt(pr)}</div><div class="small ${ch>=0?'up':'dn'}">${ch?(ch>0?'▲ ':'▼ ')+fmt(Math.round(ch*10)/10)+'%':'—'}</div></div><div>${spark(h)}<div class="small">Tienen: <b>${own}</b></div></div>
+ <div class="bt">${g.ph==='trade'?`<button data-act="buy" data-v="${s.t}:1">+1</button><button data-act="buy" data-v="${s.t}:5">+5</button><button data-act="buy" data-v="${s.t}:max">Máx</button><button data-act="sell" data-v="${s.t}:1" ${own?'':'disabled'}>−1</button><button data-act="sell" data-v="${s.t}:all" ${own?'':'disabled'}>Vender todo</button>`:''}</div></div>`}).join('')}</div>`;
+ if(g.ph==='trade')return head+`<div class="news"><div class="sub">ÚLTIMA HORA · Noticia ${g.r+1}</div><div class="hd">${esc(nw.h)}</div></div><p class="mut">¿Esta noticia hace que suban o que bajen? Compren o vendan antes de cerrar el mercado.</p>${board}${mkt}${glos}<div class="row" style="margin-top:14px"><button class="big" data-act="boclose">Cerrar mercado y ver qué pasa</button><button data-act="timer" data-v="90">Cronómetro 90 s</button></div>`;
+ if(g.ph==='react')return head+`<div class="news"><div class="sub">LO QUE PASÓ</div><div class="hd">${esc(nw.h)}</div><p style="margin:8px 0 0"><b>¿Por qué?</b> ${esc(nw.x)}</p></div>${board}${mkt}<div class="row" style="margin-top:14px"><button class="big" data-act="bonext">${g.r+1>=g.N?'Ver resultado final':'Siguiente noticia'}</button></div>`;
+ return head+board+res(g.out)+`<div class="row"><button class="big" data-act="go" data-v="home">Volver al inicio</button><button data-act="start" data-v="bo">Jugar otra vez</button></div>`};
+
+/* ---- Subasta ---- */
+V.su=()=>{const g=S.g;
+ const head=`<div class="ttl"><h2>✉️ Subasta de sobres</h2><span class="step">En equipo</span></div>`;
+ const envs=`<div class="envs">${g.env.map((id,k)=>{const e=ENV.find(x=>x.id===id);return g.opened[k]!=null?`<div class="env op"><div style="padding:10px;text-align:center"><div style="font-size:30px">${e.e}</div>${esc(e.t)}<br>→ ${esc(S.teams[g.opened[k]].name)}</div></div>`:`<button class="env" data-act="supick" data-v="${k}" ${g.ph!=='pick'?'disabled':''}>${k+1}</button>`}).join('')}</div>`;
+ if(g.ph==='pick')return head+`<p>Elijan un sobre. Adentro puede haber un premio enorme… o un castigo. Cada equipo puja en secreto; el que ofrece más paga su puja al banco y abre el sobre.</p>${envs}${g.opened.every(o=>o!=null)?`<div class="row"><button class="big" data-act="start" data-v="su">Nueva subasta</button></div>`:''}`;
+ if(g.ph==='secret'){const i=g.step,t=S.teams[i];return head+`<p class="q" style="text-align:center">Sobre #${g.cur+1}</p><div class="sec t${i}"><p style="font-size:18px">Puja secreta de <b>${esc(t.name)}</b> (tienen ${t.chips} fichas).<br>Que el otro equipo no vea.</p><input id="sec" inputmode="numeric" autocomplete="off" placeholder="Fichas (0 = no pujar)"><button class="big" data-act="suok">Guardar y ocultar</button></div>`}
+ if(g.ph==='ready')return head+`<div class="sec" style="border-color:var(--gold)"><p style="font-size:20px">Pujas guardadas para el sobre #${g.cur+1}.</p><button class="big" data-act="sureveal">Revelar pujas</button></div>`;
+ const e=ENV.find(x=>x.id===g.env[g.cur]);
+ return head+`<div class="res">${[0,1].map(i=>`<div class="rc t${i} ${g.win===i?'win':''}"><div>${esc(S.teams[i].name)} pujó</div><div class="v">${g.ans[i]}</div></div>`).join('')}</div>
+ ${g.win<0?`<div class="banner">Nadie pujó. El sobre se queda cerrado.</div>`:`${g.coin?`<p style="text-align:center">Empate: se decidió con volado 🪙</p>`:''}<div class="panel eff flip"><div class="e">${e.e}</div><h2 style="color:var(--gold)">${esc(e.t)}</h2><p>${esc(e.d)}</p><p><b>${esc(g.msg||'')}</b></p></div>`}
+ <div class="row"><button class="big" data-act="suback">Siguiente sobre</button></div>`};
+
+/* ---- Podio ---- */
+V.end=()=>{const [a,b]=S.teams,w=a.chips===b.chips?-1:a.chips>b.chips?0:1;
+ const ppl=S.teams.flatMap((t,i)=>t.members.map(m=>({...m,i}))).sort((x,y)=>y.c-x.c||y.w-x.w);
+ return `<div class="ttl"><h2>🏆 Podio</h2></div><div class="crown">${w<0?'🤝':'👑'}</div><div class="banner">${w<0?'¡Empate total!':esc(S.teams[w].name)+' va ganando'}</div>
+ <div class="pod">${S.teams.map((t,i)=>`<div class="rc t${i} ${w===i?'win':''}"><h3>${esc(t.name)}</h3><div class="v">${t.chips} fichas</div></div>`).join('')}</div>
+ <div class="panel"><h3 style="color:var(--gold)">Ranking individual</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Fichas personales</th><th>Rondas ganadas</th><th>Jugó</th></tr></thead><tbody>${ppl.map((m,k)=>`<tr><td>${k===0?'🥇':k===1?'🥈':k===2?'🥉':k+1}</td><td><b>${esc(m.n)}</b></td><td style="color:${m.i?'#93c5fd':'#fca5a5'}">${esc(S.teams[m.i].name)}</td><td>${m.c}</td><td>${m.w}</td><td>${m.p}×</td></tr>`).join('')}</tbody></table></div>
+ <div class="panel"><h3 style="color:var(--gold)">Historial</h3>${S.log.length?S.log.map(l=>`<div class="small">${l.t<0?'⚖️':l.a>=0?'🟢':'🔴'} ${l.t<0?'':esc(S.teams[l.t].name)+' '+(l.a>=0?'+':'')+l.a+' · '}${esc(l.w)}</div>`).join(''):'<p class="mut">Sin jugadas todavía.</p>'}</div>
+ <div class="row"><button class="big" data-act="celebrate">¡Celebrar!</button><button data-act="go" data-v="home">Volver al inicio</button></div>`};
+
+/* ===================== RENDER ===================== */
+function render(){$('score').innerHTML=score();
+ const v=V[S.scr]&&(S.scr in GAMESK?S.g&&S.g.k===S.scr:true)?V[S.scr]:V.home;
+ $('app').innerHTML=v();
+ // animación de fichas
+ const now=S.teams.map(t=>t.chips);if(lastChips)now.forEach((c,i)=>{const d=c-lastChips[i];if(d){const el=$('tm'+i);el.classList.add('bump');const f=document.createElement('span');f.className='fl';f.textContent=(d>0?'+':'')+d;f.style.color=d>0?'#bbf7d0':'#fecaca';el.appendChild(f)}});lastChips=now;
+ // conteo
+ const cnt=document.querySelector('[data-count]');if(cnt&&S.g&&!S.g.anim){S.g.anim=true;save();if(!RM){const to=+cnt.dataset.count,pre=cnt.dataset.pre,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);cnt.textContent=pre+fmt(Math.round(to*e*100)/100);if(k<1)requestAnimationFrame(f)})(t0)}}
+ $('modal').innerHTML=modal?`<div class="modal"><div><h3 style="color:var(--gold)">${modal.t}</h3><p>${modal.d}</p><div class="row"><button class="big" data-act="mok">${modal.ok}</button><button data-act="mno">Cancelar</button></div></div></div>`:'';
+ const si=$('sec');if(si)si.focus({preventScroll:true});
+ save()}
+const GAMESK={pj:1,tr:1,es:1,bo:1,su:1};
+
+/* ===================== ACCIONES ===================== */
+const num=s=>{const v=parseFloat(String(s).replace(/,/g,'').replace(/[^0-9.\-]/g,''));return isFinite(v)?v:NaN};
+function bad(){const b=$('secbox')||document.querySelector('.sec');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}SFX.buzz()}
+function closest(ans,real){const d=ans.map(a=>Math.abs(a-real));return d[0]===d[1]?-1:d[0]<d[1]?0:1}
+function celebrate(w){if(w>=0){SFX.win();confetti()}else SFX.coin()}
+
+const A={
+ go(v){if(v==='home')tstop();S.scr=v;scrollTo(0,0)},
+ start(k){tstop();S.g=NEW[k]();S.scr=k;scrollTo(0,0)},
+ newround(){tstop();S.g=NEW[S.g.k]();scrollTo(0,0)},
+ setbet(v){const[i,n]=v.split(':').map(Number);S.g.bets[i]=n},
+ x2(v){S.g.x2[v]=!S.g.x2[v];SFX.coin()},
+ rep(v){const[i,j]=v.split(':').map(Number);S.g.reps[i]=S.g.reps[i]===j?null:j},
+ rescue(v){rescue(+v);SFX.coin()},
+ timer(v,b){timer(+v,b.dataset.l||'Tiempo')},tstop(){tstop()},
+ secretok(){const v=num($('sec').value);if(isNaN(v)||v<0)return bad(),'keep';const g=S.g;g.ans[g.step]=v;g.step++;if(g.step>1)g.ph='ready';SFX.coin()},
+ pjgo(){const g=S.g;g.ph='secret';g.step=0},
+ pjreveal(){const g=S.g;tstop();SFX.drum();g.anim=false;resolvePJ();g.ph='reveal';setTimeout(()=>celebrate(g.out.w),1000)},
+ pjfix(){const v=num($('fixp').value);if(isNaN(v)||v<=0)return 'keep';const g=S.g;const u=S.undo.pop();if(u){Object.assign(S,JSON.parse(u))}g.fix=v;g.anim=false;resolvePJ();celebrate(g.out.w)},
+ trgo(){const g=S.g;g.ph='secret';g.step=0;timer(30,'Para responder')},
+ trreveal(){const g=S.g,q=TRIVIA[g.item];tstop();SFX.drum();g.anim=false;g.ph='reveal';const w=closest(g.ans,q.a);duel(w,'Trivia: '+q.q.slice(0,40)+'…');g.exact=false;if(w>=0&&Math.abs(g.ans[w]-q.a)<=Math.max(Math.abs(q.a)*.02,0)){g.exact=true;pay(w,10,'Bono respuesta exacta')}setTimeout(()=>celebrate(w),1000)},
+ spin(){if(spinning)return'keep';const g=S.g;const avail=Object.keys(AREAS).filter(a=>ESP.some((q,k)=>q.a===a&&!S.used.es.includes(k)));if(!avail.length){S.used.es=[];return}
+  const target=rnd(avail),keys=Object.keys(AREAS);spinning=true;let n=0,idx=0;const total=18+keys.indexOf(target)+(RM?0:8);
+  const step=()=>{document.querySelectorAll('#wheel .ar').forEach((el,k)=>el.classList.toggle('hi',k===idx%keys.length));SFX.tick();if(n>=total&&keys[idx%keys.length]===target){spinning=false;const qs=ESP.map((q,k)=>k).filter(k=>ESP[k].a===target&&!S.used.es.includes(k));g.item=rnd(qs);S.used.es.push(g.item);g.area=target;g.ph='bet';g.reps=[null,null];SFX.win();setTimeout(()=>{render()},500);return}idx++;n++;setTimeout(step,RM?20:60+Math.max(0,n-12)*18)};step();return 'keep'},
+ esgo(){const g=S.g;g.ph='q';g.pickd=null;g.reb=null;g.msg='';timer(30,'Para contestar')},
+ esans(v){const g=S.g,q=ESP[g.item],i=S.turn;tstop();g.pickd=+v;snap();if(g.reps[i]!=null)S.teams[i].members[g.reps[i]].p++;if(g.x2[i])S.teams[i].x2=true;const amt=g.bets[i]*(g.x2[i]?2:1);
+  if(+v===q.k){pay(i,amt,'Especialista: acierto');if(g.reps[i]!=null){S.teams[i].members[g.reps[i]].w++;payP(i,g.reps[i],3)}g.msg=`${S.teams[i].name} gana ${amt} fichas`;g.ph='done';celebrate(i)}
+  else{pay(i,-amt,'Especialista: fallo');g.ph='rebote';SFX.lose()}},
+ reb(v){const g=S.g,q=ESP[g.item],o=1-S.turn;g.reb=+v;if(+v===q.k){const a=Math.ceil(g.bets[S.turn]/2);snap();pay(o,a,'Rebote acertado');g.msg=`¡Rebote! ${S.teams[o].name} se lleva ${a} fichas`;celebrate(o)}else{g.msg='Nadie acertó';SFX.lose()}g.pickd=g.pickd;g.ph='done'},
+ rebpass(){S.g.ph='done';S.g.msg='Nadie rebotó'},
+ turn(){tstop();S.turn=1-S.turn;S.g=NEW.es();scrollTo(0,0)},
+ bostart(){const g=S.g;g.ph='trade';g.r=0;g.tab=0;g.reps.forEach((r,i)=>{if(r!=null)S.teams[i].members[r].p++})},
+ botab(v){S.g.tab=+v},
+ buy(v){const g=S.g,[t,q]=v.split(':'),p=g.port[g.tab],pr=g.px[t];const n=q==='max'?Math.floor(p.cash/pr):+q;const k=Math.min(n,Math.floor(p.cash/pr));if(k<1)return SFX.buzz(),'keep';p.cash=Math.round((p.cash-k*pr)*100)/100;p.h[t]=(p.h[t]||0)+k;SFX.coin()},
+ sell(v){const g=S.g,[t,q]=v.split(':'),p=g.port[g.tab],own=p.h[t]||0,k=q==='all'?own:Math.min(+q,own);if(!k)return'keep';p.cash=Math.round((p.cash+k*g.px[t])*100)/100;p.h[t]=own-k;SFX.coin()},
+ boclose(){const g=S.g,nw=NEWS[g.news[g.r]];tstop();STOCKS.forEach(s=>{const fx=nw.fx[s.t]??0,noise=(Math.random()*2-1)*(fx?2:2.5);const np=Math.max(1,Math.round(g.px[s.t]*(1+(fx+noise)/100)*100)/100);g.px[s.t]=np;g.hist[s.t].push(np)});g.ph='react';SFX.drum()},
+ bonext(){const g=S.g;g.r++;if(g.r>=g.N){const v=[0,1].map(i=>val(g,i));const w=Math.abs(v[0]-v[1])<0.01?-1:v[0]>v[1]?0:1;const reps=g.reps.slice();g.reps=[null,null];duel(w,'Bolsa del rancho');g.reps=reps;if(w>=0&&reps[w]!=null)S.teams[w].members[reps[w]].w++;g.ph='end';setTimeout(()=>celebrate(w),300)}else{g.ph='trade'}scrollTo(0,0)},
+ supick(v){const g=S.g;g.cur=+v;g.ph='secret';g.step=0;g.ans=[null,null]},
+ suok(){const g=S.g,v=num($('sec').value);if(isNaN(v)||v<0)return bad(),'keep';g.ans[g.step]=Math.min(Math.floor(v),S.teams[g.step].chips);g.step++;if(g.step>1)g.ph='ready';SFX.coin()},
+ sureveal(){const g=S.g;SFX.drum();g.coin=false;let w;if(!g.ans[0]&&!g.ans[1])w=-1;else if(g.ans[0]===g.ans[1]){w=Math.random()<.5?0:1;g.coin=true}else w=g.ans[0]>g.ans[1]?0:1;g.win=w;g.msg='';
+  if(w>=0){snap();pay(w,-g.ans[w],'Puja por sobre #'+(g.cur+1));g.opened[g.cur]=w;g.msg=applyEnv(g.env[g.cur],w);setTimeout(()=>celebrate(w),700)}g.ph='open'},
+ suback(){S.g.ph='pick'},
+ celebrate(){SFX.win();confetti();return'keep'},
+ undo(){const u=S.undo.pop();if(!u)return SFX.buzz(),'keep';Object.assign(S,JSON.parse(u));S.undo=S.undo||[];SFX.coin()},
+ reset(){modal={t:'¿Reiniciar todo?',d:'Se borran fichas, jugadores editados e historial. No se puede deshacer.',ok:'Sí, reiniciar',fn:()=>{S=fresh();lastChips=null}}},
+ mok(){const f=modal.fn;modal=null;f()},mno(){modal=null},
+ adj(v){const[i,n]=v.split(':').map(Number);snap();pay(i,n,'Ajuste del juez')},
+ madd(v){S.teams[+v].members.push({n:'Jugador '+(S.teams[+v].members.length+1),a:'general',p:0,c:20,w:0})},
+ mdel(v){const[i,j]=v.split(':').map(Number);S.teams[i].members.splice(j,1)},
+ mmove(v){const[i,j]=v.split(':').map(Number);const m=S.teams[i].members.splice(j,1)[0];S.teams[1-i].members.push(m)}};
+
+function resolvePJ(){const g=S.g,price=g.fix??PRODUCTS[g.item].p,w=closest(g.ans,price);duel(w,'Precio justo: '+PRODUCTS[g.item].n);g.exact=false;if(w>=0&&Math.abs(g.ans[w]-price)/price<=.05){g.exact=true;pay(w,15,'Bono precio casi exacto')}}
+function applyEnv(id,w){const o=1-w,T=S.teams;switch(id){
+ case'plus40':pay(w,40,'Sobre: +40');return`${T[w].name} recibe 40 fichas`;
+ case'steal25':{const r=-pay(o,-25,'Sobre: robo');pay(w,r,'Sobre: robo');return`${T[w].name} le roba ${r} fichas a ${T[o].name}`}
+ case'x15':{const a=Math.min(60,Math.floor(T[w].chips*.5));pay(w,a,'Sobre: ×1.5');return`+${a} fichas`}
+ case'half':{const a=Math.min(50,Math.floor(T[w].chips/2));pay(w,-a,'Sobre: mitad');return`−${a} fichas`}
+ case'empty':return'Nada por aquí…';
+ case'robin':{const rich=T[0].chips===T[1].chips?-1:T[0].chips>T[1].chips?0:1;if(rich<0)return'Tienen las mismas fichas: nadie paga';const r=-pay(rich,-20,'Sobre: Robin Hood');pay(1-rich,r,'Sobre: Robin Hood');return`${T[rich].name} le da ${r} a ${T[1-rich].name}`}
+ case'x2back':if(T[w].x2){T[w].x2=false;S.log.unshift({t:w,a:0,w:'Sobre: recupera comodín'});return'¡Comodín x2 disponible otra vez!'}pay(w,15,'Sobre: comodín');return'No lo habían usado: +15 fichas';
+ case'bomb':{const r=pay(w,-30,'Sobre: bomba');return`${r} fichas`}
+ case'roul':if(Math.random()<.5){pay(w,50,'Sobre: ruleta');return'¡Ganaron la ruleta! +50'}{const r=pay(w,-25,'Sobre: ruleta');return`Perdieron la ruleta: ${r}`}}return''}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;audioInit();const f=A[b.dataset.act];if(!f)return;const r=f(b.dataset.v,b);if(r!=='keep')render();else save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sec'){e.preventDefault();const b=document.querySelector('[data-act="secretok"],[data-act="suok"]');b&&b.click()}});
+document.addEventListener('input',e=>{const el=e.target,k=el.dataset.in;if(!k||!S)return;const v=el.dataset.v;
+ if(k==='bet'){S.g.bets[+v]=+el.value;$('bv'+v).textContent=el.value}
+ else if(k==='pbet'){S.g.pb[+v]=+el.value;$('pv'+v).textContent=el.value}
+ else if(k==='tname'){S.teams[+v].name=el.value;$('score').innerHTML=score()}
+ else if(k==='mname'){const[i,j]=v.split(':').map(Number);S.teams[i].members[j].n=el.value}
+ save()});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.ch==='marea'){const[i,j]=el.dataset.v.split(':').map(Number);S.teams[i].members[j].a=el.value;save()}});
+
+function start(d){S=(d&&d.teams)?d:(load()||fresh());S.undo=S.undo||[];spinning=false;if(S.g&&S.g.k==='es'&&S.g.ph==='spin')S.g.area=null;lastChips=S.teams.map(t=>t.chips);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+const h=window.claude?.hot;if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script>
+</body></html>
