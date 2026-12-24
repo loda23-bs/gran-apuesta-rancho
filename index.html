@@ -104,10 +104,10 @@ main{max-width:1500px;margin:auto;padding:22px 18px 120px}
 .o0{background:#dc2626}.o1{background:#2563eb}.o2{background:#ca8a04}.o3{background:#16a34a}
 .opt.dim{filter:grayscale(.85) brightness(.45)}.opt.good{outline:5px solid #fff;transform:scale(1.02)}
 .opt .n{margin-left:auto;font-family:Bungee}
-.wheel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.wheel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0}
 @media(max-width:700px){.wheel{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ar{border-radius:16px;padding:18px;background:#0004;text-align:center;font-weight:800;font-size:18px}
-.ar .e{font-size:44px;display:block}.ar.hi{background:var(--gold);color:#2a1d00;transform:scale(1.06)}.ar.done{opacity:.35}
+.ar{border-radius:14px;padding:12px 6px;background:#0004;text-align:center;font-weight:800;font-size:15px;line-height:1.15}
+.ar .e{font-size:36px;display:block;margin-bottom:4px}.ar.hi{background:var(--gold);color:#2a1d00;transform:scale(1.06)}.ar.done{opacity:.35}
 .ban{background:#b91c1c44;border:1px dashed #f87171;border-radius:12px;padding:10px 14px;font-size:17px;margin:10px 0}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;text-align:center}
 .vs .who{font-family:Bungee;font-size:clamp(26px,4vw,44px);border-radius:18px;padding:18px}
@@ -387,8 +387,8 @@ V.tr=()=>{const g=S.g,q=TRIVIA[g.item],tot=inGame().length;
 
 V.es=()=>{const g=S.g;const leftQ=a=>ESP.filter((q,k)=>q.a===a&&!S.used.es.includes(k)).length;
  const head=`<div class="ttl"><span class="tem">🎡</span><h2>Retos de especialista</h2><span class="step">1 vs 1 entre especialistas</span>${rnd2()}</div>`;
- const wheel=`<div class="wheel" id="wheel">${Object.entries(AREAS).map(([k,v])=>`<div class="ar ${g.area===k?'hi':''} ${leftQ(k)?'':'done'}"><span class="e">${v[1]}</span>${v[0]}</div>`).join('')}</div>`;
- if(g.ph==='spin')return head+`<p style="font-size:20px">La ruleta elige un área. Contesta <b>el especialista de esa área de cada equipo</b>, con la misma pregunta. Si un equipo no tiene a alguien de esa área, va alguien de otra profesión. Acertar da 5 fichas y hasta 5 más por rapidez; si los dos aciertan, el más rápido gana +3.</p>${wheel}<div class="row"><button class="big" data-act="spin" ${spinning?'disabled':''}>Girar ruleta</button></div>`;
+ const wheel=`<div class="wheel" id="wheel">${Object.entries(AREAS).map(([k,v])=>`<div class="ar ${g.area===k?'hi':''}"><span class="e">${v[1]}</span>${v[0]}</div>`).join('')}</div>`;
+ if(g.ph==='spin')return head+`<p style="font-size:20px">Pasa un jugador de cada equipo y la ruleta cae en la profesión de uno de ellos (si hay un niño de primaria o alguien de prepa, toca su nivel); los dos contestan <b>la misma pregunta</b>. <b>Cada quien juega 3 veces</b>. Acertar da 5 fichas y hasta 5 más por rapidez; si los dos aciertan, el más rápido gana +3.</p>${wheel}<div class="row"><button class="big" data-act="spin" ${spinning?'disabled':''}>Girar ruleta</button></div>`;
  const q=ESP[g.item],ar=AREAS[g.area];
  const who=i=>{const id=g.pair[i];return `<div class="who ${tcls(id)}">${esc(pn(id))}<div class="small" style="font-family:inherit;font-size:16px;margin-top:6px">${id?(g.match[i]?`${ar[1]} especialista en ${ar[0]}`:`🔁 de otra área (${AREAS[P(id).a]?AREAS[P(id).a][1]+' '+AREAS[P(id).a][0]:'—'})`):'—'}</div>${g.ph==='q'&&g.ia[id]?'<div class="ok">✔ ya contestó</div>':''}</div>`};
  const vs=`<div class="vs">${who(0)}<div class="x">VS</div>${who(1)}</div>`;
@@ -454,9 +454,9 @@ const INTRO={
  tr:[{e:'🧠',t:'Trivia',d:'<b>Todos contra todos.</b> Cada quien contesta desde su celular.',x:['📱','📱','📱']},
   {e:'🔢',t:'Responde con un número',d:'Primero ves la categoría, luego la pregunta. Tienes 30 segundos y puedes corregir.',x:['⏱️','✏️','🔁']},
   {e:'🥇',t:'Premios',d:'Los 3 más cercanos ganan <b>10, 6 y 3 fichas</b> para ellos y para su equipo.',x:['🥇','🥈','🥉']}],
- es:[{e:'🎡',t:'Retos de especialista',d:'La ruleta elige un área: mecánica, medicina, arquitectura, robótica, logística, alimentos, administración o docencia.',x:['🔧','🩺','🍎']},
-  {e:'🧑‍🔧',t:'Contesta el especialista',d:'De cada equipo pasa <b>quien estudia esa área</b>. Los dos reciben <b>la misma pregunta</b> en su celular.',x:['🙋','⚔️','🙋‍♀️']},
-  {e:'🔁',t:'¿No hay especialista?',d:'Si un equipo no tiene a alguien de esa área, pasa alguien de <b>otra profesión</b>.',x:['🤷','➡️','🧠']},
+ es:[{e:'🎡',t:'Retos de especialista',d:'Mecánica, medicina, arquitectura, robótica, logística, alimentos, administración, docencia, veterinaria, ganadería, pollería, <b>nivel prepa y nivel primaria</b>.',x:['🔧','🩺','🍎']},
+  {e:'🧑‍🔧',t:'1 contra 1',d:'Pasa uno de cada equipo. La ruleta cae en <b>la profesión de uno de los dos</b> y ambos reciben <b>la misma pregunta</b>.',x:['🙋','⚔️','🙋‍♀️']},
+  {e:'🔁',t:'3 veces cada quien',d:'El juego dura hasta que <b>todos jugaron 3 veces</b> contra alguien del otro equipo.',x:['1️⃣','2️⃣','3️⃣']},
   {e:'⚡',t:'Puntos',d:'Acertar da 5 fichas y hasta 5 más por rapidez. Si los dos aciertan, el más rápido gana +3.',x:['⚡','🪙','🏆']}],
  du:[{e:'⚔️',t:'Duelo 1 vs 1',d:'La app sortea a un jugador de cada equipo. ¿Te tocará a ti?',x:['🎲','🙋','🙋‍♂️']},
   {e:'❓',t:'Pregunta relámpago',d:'Aparece en la tele y en el celular de los dos duelistas al mismo tiempo.',x:['📺','📱','📱']},
@@ -483,7 +483,7 @@ function render(){$('score').innerHTML=score();$('room').textContent=S.code?'Sal
 const A={
  go(v){S.scr=v;scrollTo(0,0)},
  start(k){if(!team(0).length||!team(1).length){S.scr='lobby';return}S.intro={k,i:0};S.g=null;S.scr='intro';scrollTo(0,0)},
- begin(k){S.sess={k,n:1,max:k==='es'?20:k==='pj'?12:10,reps:null};S.g=NEW[k]();S.scr=k;S.intro=null;scrollTo(0,0)},
+ begin(k){if(k==='es')inGame().forEach(id=>P(id).esp=0);S.sess={k,n:1,max:k==='es'?Math.max(3,3*Math.max(team(0).length,team(1).length)):k==='pj'?12:10,reps:null};S.g=NEW[k]();S.scr=k;S.intro=null;scrollTo(0,0)},
  inext(){const n=INTRO[S.intro.k].length;if(S.intro.i<n-1){S.intro.i++;SFX.coin()}},
  iprev(){if(S.intro.i>0)S.intro.i--},
  ibegin(){A.begin(S.intro.k);SFX.win()},
@@ -502,9 +502,9 @@ const A={
  pjfix(){const v=num($('fixp').value);if(isNaN(v)||v<=0)return'keep';const g=S.g,u=S.undo.pop();if(u)Object.assign(S,JSON.parse(u));g.fix=v;g.anim=false;resolvePJ();celebrate(g.out.w)},
  trgo(){const g=S.g;g.ph='q';g.ia={};g.dl=Date.now()+30000},
  trreveal(){trReveal()},
- spin(){if(spinning)return'keep';const g=S.g;let avail=Object.keys(AREAS).filter(a=>ESP.some((q,k)=>q.a===a&&!S.used.es.includes(k)));if(!avail.length){S.used.es=[];return}const pres=avail.filter(a=>a!=='general'&&inGame().some(id=>P(id).a===a));if(pres.length)avail=pres;
+ spin(){if(spinning)return'keep';const g=S.g;const low=i=>{const ids=team(i);if(!ids.length)return null;const m=Math.min(...ids.map(id=>P(id).esp||0));return rnd(ids.filter(id=>(P(id).esp||0)===m))};const pp=[low(0),low(1)];let avail=[...new Set(pp.filter(Boolean).map(id=>P(id).a))].filter(a=>a!=='general'&&ESP.some(q=>q.a===a));if(avail.includes('primaria'))avail=['primaria'];else if(avail.includes('prepa'))avail=['prepa'];if(!avail.length)avail=Object.keys(AREAS).filter(a=>ESP.some(q=>q.a===a));
   const target=rnd(avail),keys=Object.keys(AREAS);spinning=true;let n=0,idx=0;const total=18+keys.indexOf(target);
-  const step=()=>{document.querySelectorAll('#wheel .ar').forEach((el,k)=>el.classList.toggle('hi',k===idx%keys.length));SFX.tick();if(n>=total&&keys[idx%keys.length]===target){spinning=false;const qs=ESP.map((q,k)=>k).filter(k=>ESP[k].a===target&&!S.used.es.includes(k));g.item=rnd(qs);S.used.es.push(g.item);g.area=target;const a0=esPick(0,target),a1=esPick(1,target);g.pair=[a0&&a0.id,a1&&a1.id];g.match=[!!(a0&&a0.same),!!(a1&&a1.same)];g.pair.forEach(id=>{if(id)P(id).esp=(P(id).esp||0)+1});g.ph='ready';g.ia={};SFX.win();setTimeout(()=>{render();publish()},500);return}idx++;n++;setTimeout(step,RM?20:60+Math.max(0,n-12)*18)};step();return'keep'},
+  const step=()=>{document.querySelectorAll('#wheel .ar').forEach((el,k)=>el.classList.toggle('hi',k===idx%keys.length));SFX.tick();if(n>=total&&keys[idx%keys.length]===target){spinning=false;let qs=ESP.map((q,k)=>k).filter(k=>ESP[k].a===target&&!S.used.es.includes(k));if(!qs.length){S.used.es=S.used.es.filter(k=>ESP[k].a!==target);qs=ESP.map((q,k)=>k).filter(k=>ESP[k].a===target)}g.item=rnd(qs);S.used.es.push(g.item);g.area=target;g.pair=pp;g.match=pp.map(id=>!!id&&P(id).a===target);g.pair.forEach(id=>{if(id)P(id).esp=(P(id).esp||0)+1});g.ph='ready';g.ia={};SFX.win();setTimeout(()=>{render();publish()},500);return}idx++;n++;setTimeout(step,RM?20:60+Math.max(0,n-12)*18)};step();return'keep'},
  esreveal(){esReveal()},
  esgo(){const g=S.g;g.ph='q';g.ia={};g.t0=Date.now()+800;g.dl=Date.now()+20800;SFX.drum()},
  dusort(){const g=S.g,cnt=id=>P(id).du||0;const pickT=i=>{const ids=team(i);const m=Math.min(...ids.map(cnt));return rnd(ids.filter(id=>cnt(id)===m))};g.pair=[pickT(0),pickT(1)];g.pair.forEach(id=>P(id).du=(P(id).du||0)+1);const qs=ESP.map((_,k)=>k).filter(k=>!S.used.es.includes(k));g.item=qs.length?rnd(qs):rnd(ESP.map((_,k)=>k));S.used.es.push(g.item);if(S.used.es.length>=ESP.length)S.used.es=[];g.lock={};g.win=null;g.ph='ready';SFX.coin()},
